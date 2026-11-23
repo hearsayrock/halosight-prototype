@@ -1829,7 +1829,7 @@ show({ title: "Interaction deleted", action: { label: "Undo", onPress: restore }
       required: [
         { token: "color.brand.coral", role: "left blob" },
         { token: "color.neonindigo.dark / base", role: "right and middle blobs" },
-        { token: "color.semantic.error", role: "recording dot" },
+        { token: "color.brand.recording", role: "recording dot" },
         { token: "color.dark.primary", role: "bar surface (82% over the blobs)" },
         { token: "color.text.primary / secondary", role: "timer, title / account name" },
         { token: "color.brand.coral.dark + color.text.on-coral", role: "Finish button" },
@@ -1857,7 +1857,7 @@ show({ title: "Interaction deleted", action: { label: "Undo", onPress: restore }
         "No design-system area yet: it needs the capture context, so it is documented here and in the handoff comment",
       ],
     },
-    changelog: ["2026-11-09: registry entry and handoff comment added. Blob, recording-dot and Paused-button colors moved from raw hex/rgba to tokens (deep blob is now neonindigo.dark, slightly lighter)."],
+    changelog: ["2026-11-09: registry entry and handoff comment added. Blob, recording-dot (brand.recording) and Paused-button colors moved from raw hex/rgba to tokens (deep blob is now neonindigo.dark, slightly lighter)."],
   },
 
   // ── ChatHeader ──────────────────────────────────────────────────────────────

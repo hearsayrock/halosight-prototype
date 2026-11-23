@@ -17,7 +17,7 @@
  *     spinner, then "Note ready" with a View action). Prospects get AIReviewOverlay between the two; the pill stays on "Preparing note".
  * Surface: dark.primary at 82% over the blobs, a 4px backdrop blur, top corners 20px. Blobs are 160-200px circles blurred 28px.
  *
- * Tokens: color.brand.coral + color.neonindigo.dark + color.neonindigo (blobs), color.semantic.error (recording dot), color.dark.primary (surface),
+ * Tokens: color.brand.coral + color.neonindigo.dark + color.neonindigo (blobs), color.brand.recording (recording dot), color.dark.primary (surface),
  *         color.text.primary / secondary (timer, title, account), color.brand.coral.dark + color.text.on-coral (Finish),
  *         color.alpha.white.10 + color.text.muted (Paused), radius.full
  */
@@ -216,7 +216,7 @@ export default function CaptureWidget() {
                     className="flex items-center gap-3 px-4 pt-4 pb-7"
                   >
                     <div className="flex items-center gap-2 flex-shrink-0">
-                      <span className="w-2 h-2 rounded-full" style={{ background: "var(--md-sys-color-semantic-error)" }} />
+                      <span className="w-2 h-2 rounded-full" style={{ background: "var(--md-sys-color-brand-recording)" }} />
                       <span
                         className="text-sm-bold tabular-nums"
                         style={{ color: "var(--md-sys-color-text-primary)", minWidth: 44 }}
