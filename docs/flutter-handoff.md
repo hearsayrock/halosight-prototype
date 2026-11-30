@@ -108,6 +108,25 @@ String eyebrowLabel = switch (DesignTypographyTransforms.eyebrow) {
 };
 ```
 
+**No orphans (required).** Wrapped text must never leave one word alone on its last line. The prototype gets this from CSS `text-wrap: pretty`; Flutter has no built-in equivalent, so bind the last two words with a non-breaking space before rendering. Do it once, inside the shared text widget (and button/label widgets), so no screen has to remember:
+
+```dart
+extension NoOrphans on String {
+  /// Joins the last two words with U+00A0 so the final line always has at least two words.
+  String noOrphans() {
+    final trimmed = trimRight();
+    final i = trimmed.lastIndexOf(' ');
+    if (i <= 0) return this; // one word: nothing to bind
+    return '${trimmed.substring(0, i)}\u00A0${trimmed.substring(i + 1)}';
+  }
+}
+
+// AppText (the shared Text wrapper) applies it to every multi-line string:
+Text(maxLines == 1 ? text : text.noOrphans(), style: style, maxLines: maxLines);
+```
+
+Apply it to dynamic and AI-generated strings as well as static copy. Single-line, ellipsized text is exempt.
+
 Use the generated elevation values in shared widgets:
 
 ```dart

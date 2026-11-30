@@ -15,7 +15,7 @@
  *
  * Sizes: md 48px / 15px type / 24px sides · sm 44px / 14px / 20px (text variant: 40 and 36px, 16 / 16)
  * Variants:
- *   filled   — color.brand.coral-dark fill, color.text.on-coral label
+ *   filled   — color.brand.coral-dark fill, color.text.on-coral label (fill: indigo, danger, white, teal = brand.teal + text.inverse)
  *   tonal    — color.dark.tertiary fill, color.neonindigo label
  *   outlined — 1.5px border + label: default = dark.tertiary / text.primary · indigo = neonindigo · danger = brand.coral
  *   text     — no fill, color.neonindigo label
@@ -30,7 +30,7 @@ export type ButtonVariant = "filled" | "tonal" | "outlined" | "text";
 /** Outlined: default | indigo | danger. Tonal: default (indigo label) | success. Text: default (indigo) | muted. */
 export type ButtonTone = "default" | "indigo" | "danger" | "success" | "muted";
 /** Filled only: which accent fills the button. */
-export type ButtonFill = "coral" | "indigo" | "danger" | "white";
+export type ButtonFill = "coral" | "indigo" | "danger" | "white" | "teal";
 
 const OUTLINE: Record<"default" | "indigo" | "danger", { border: string; color: string }> = {
   default: { border: "var(--md-sys-color-dark-tertiary)",  color: "var(--md-sys-color-text-primary)" },
@@ -72,6 +72,8 @@ export default function Button({
       ? { background: "var(--md-sys-color-error)", color: "var(--md-sys-color-text-primary)" }
       : fill === "white"
       ? { background: "var(--md-sys-color-surface-static-white)", color: "var(--md-sys-color-text-on-white)" }
+      : fill === "teal"
+      ? { background: "var(--md-sys-color-brand-teal)", color: "var(--md-sys-color-text-inverse)" }
       : { background: "var(--md-sys-color-brand-coral-dark)", color: "var(--md-sys-color-text-on-coral)" }) :
     variant === "tonal"    ? (tone === "success"
       ? { background: "var(--md-sys-color-dark-secondary)", color: "var(--md-sys-color-success)" }

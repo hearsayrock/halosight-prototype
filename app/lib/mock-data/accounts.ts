@@ -195,11 +195,22 @@ export const mockAccountDetails: Record<string, AccountDetail> = {
     relatedAccountCount: 3,
     lastVisitSummary:
       "Visited 2 weeks ago. Marcus walked me through a few recurring issues with their current supplier — lead times and inconsistent part quality. They're open to switching if we can demonstrate reliability.",
-    ideasForThisTime: [
-      "Ask about upcoming seasonal demand",
-      "Explore additional product/service needs",
-      "Identify front-line decision makers",
-      "Confirm any pain points before they grow",
+    coachingPoints: [
+      {
+        kind: "concern", title: "Bring Marcus a lead-time commitment", detail: "Late parts are why he'd switch",
+        body: "Marcus's current supplier keeps missing lead times, and two bays sat idle waiting on parts last month. He's ready to move if we can prove we're more reliable. A committed lead time in writing is what gets him to sign.",
+        related: [{ type: "risk", label: "Switch stalls without a lead-time guarantee", meta: "$64K" }, { type: "contact", name: "Marcus Webb", role: "General Manager" }, { type: "activity", activityId: "ja-1" }],
+      },
+      {
+        kind: "promise", title: "Send the Q2 pricing update", detail: "You promised it after the proposal",
+        body: "You told Marcus you'd send updated Q2 pricing after walking him through the proposal. It's three days overdue, and he's ready to move to contract.",
+        related: [{ type: "action-item", actionItemId: "ja-t1" }, { type: "activity", activityId: "ja-4" }, { type: "contact", name: "Marcus Webb", role: "General Manager" }],
+      },
+      {
+        kind: "people", title: "Ask how the September QBR landed", detail: "He was prepping for it two weeks ago",
+        body: "Marcus spent two weeks getting ready for his own September QBR and mentioned it on the last call. Asking how it went shows you were listening before you get to business.",
+        related: [{ type: "contact", name: "Marcus Webb", role: "General Manager" }, { type: "activity", activityId: "ja-2" }],
+      },
     ],
     actionItems: [
       { id: "ja-t1", title: "Send Q2 pricing update",        dueDate: daysFromNow(-3), status: "open", originActivity: "Follow-Up Call",      originActivityId: "ja-6", originType: "meeting" },
@@ -251,11 +262,22 @@ export const mockAccountDetails: Record<string, AccountDetail> = {
     relatedAccountCount: 7,
     lastVisitSummary:
       "Visited 3 days ago. Spoke with the store ops lead about ongoing friction with their current parts supplier — late deliveries are causing floor slowdowns. They're motivated to find a better solution before Q3 peak season hits.",
-    ideasForThisTime: [
-      "Come with a concrete delivery SLA to address their lead time concern",
-      "Ask about Q3 seasonal volume to size the opportunity",
-      "Find out who else is involved in the vendor decision",
-      "Mention the Cedar City distribution hub — proximity is a differentiator",
+    coachingPoints: [
+      {
+        kind: "orders", title: "Put the delivery SLA in writing", detail: "Late deliveries are slowing the floor",
+        body: "The ops lead said late deliveries are causing floor slowdowns every week. A written delivery SLA is the one thing that separates us from the incumbent before Q3 peak.",
+        related: [{ type: "action-item", actionItemId: "wc-t3" }, { type: "activity", activityId: "wc-1" }],
+      },
+      {
+        kind: "growth", title: "Size their Q3 peak volume", detail: "They want a fix before peak season",
+        body: "They want a new supplier in place before Q3 peak. Knowing their peak volume lets you price the order and show the Cedar City hub can keep up.",
+        related: [{ type: "action-item", actionItemId: "wc-t4" }, { type: "activity", activityId: "wc-4" }],
+      },
+      {
+        kind: "promise", title: "Follow up with procurement", detail: "Due tomorrow · Sign-off sits with them",
+        body: "You said you'd loop procurement in after pricing was clarified on the last call. Sign-off sits with them, so this keeps the deal moving.",
+        related: [{ type: "action-item", actionItemId: "wc-t2" }, { type: "activity", activityId: "wc-2" }],
+      },
     ],
     actionItems: [
       { id: "wc-t1", title: "Send pricing recap",              dueDate: null,            status: "open", originActivity: "Discovery Call",      originActivityId: "wc-2", originType: "meeting" },
@@ -308,11 +330,22 @@ export const mockAccountDetails: Record<string, AccountDetail> = {
     relatedAccountCount: 24,
     lastVisitSummary:
       "Visited 3 days ago. Conversation focused on Q2 supply chain concerns. Tom mentioned potential for an expanded order next quarter and flagged some dissatisfaction with current turnaround times.",
-    ideasForThisTime: [
-      "Ask about upcoming seasonal demand",
-      "Explore additional product/service needs",
-      "Identify front-line decision makers",
-      "Confirm any pain points before they grow",
+    coachingPoints: [
+      {
+        kind: "concern", title: "Get Tom a turnaround fix date", detail: "He flagged slow turnaround last visit",
+        body: "Tom flagged turnaround times again on the last visit, after the delayed shipment last month. A firm fix date protects the account; another vague answer adds to the dissatisfaction.",
+        related: [{ type: "risk", label: "Turnaround complaints on two visits" }, { type: "action-item", actionItemId: "wm-t3" }, { type: "activity", activityId: "wm-1" }],
+      },
+      {
+        kind: "growth", title: "Have expanded-order pricing ready", detail: "Tom hinted at a bigger order next quarter",
+        body: "Brake pad demand is outrunning their supply and Tom hinted at an expanded order for Q3. Having pricing ready lets you quote in the room instead of following up.",
+        related: [{ type: "activity", activityId: "wm-1" }, { type: "action-item", actionItemId: "wm-t1" }],
+      },
+      {
+        kind: "promise", title: "Send the Q2 pricing update", detail: "Two days overdue",
+        body: "You told Tom you'd send Q2 pricing after the last visit. It hasn't gone out yet, and it's the number he needs to plan the bigger order.",
+        related: [{ type: "action-item", actionItemId: "wm-t1" }, { type: "activity", activityId: "wm-1" }],
+      },
     ],
     actionItems: [
       { id: "wm-t1", title: "Send Q2 pricing update", dueDate: daysFromNow(-2), status: "open", originActivity: "Quarterly Review", originActivityId: "wm-1", originType: "meeting", description: "Dave asked for a revised pricing sheet reflecting the higher brake pad volumes they're now projecting. He wants to compare our Q2 rates against what their current supplier quoted before the back-order issues started." },
@@ -349,11 +382,22 @@ export const mockAccountDetails: Record<string, AccountDetail> = {
     relatedAccountCount: 14,
     lastVisitSummary:
       "Visited 6 days ago. Good conversation with ops leadership about upcoming Q3 fleet expansion. Budget has been earmarked — they want a formal proposal by end of month.",
-    ideasForThisTime: [
-      "Deliver formal Q3 fleet expansion proposal",
-      "Introduce volume discount options",
-      "Discuss service contract upgrade path",
-      "Check in on satisfaction across branch locations",
+    coachingPoints: [
+      {
+        kind: "promise", title: "Deliver the Q3 expansion proposal", detail: "They asked for it by end of month",
+        body: "Ops leadership confirmed the Q3 fleet expansion budget and asked for a formal proposal by end of month. It's due in two days.",
+        related: [{ type: "action-item", actionItemId: "pf-t1" }, { type: "activity", activityId: "pf-1" }],
+      },
+      {
+        kind: "growth", title: "Have volume discount tiers open", detail: "Budget is already earmarked",
+        body: "The budget is earmarked, so the question is price per vehicle. Volume tiers on screen let you answer pricing questions in the room.",
+        related: [{ type: "action-item", actionItemId: "pf-t2" }, { type: "activity", activityId: "pf-2" }],
+      },
+      {
+        kind: "orders", title: "Check in on the Glendale 1 branch", detail: "Delivery complaint earlier this year",
+        body: "Glendale 1 had a parts delivery complaint that was resolved the same day, and it was one of two underperforming branches at the year in review. Make sure it's still on track before the expansion talk.",
+        related: [{ type: "action-item", actionItemId: "pf-t3" }, { type: "activity", activityId: "pf-4" }, { type: "activity", activityId: "pf-3" }],
+      },
     ],
     actionItems: [
       { id: "pf-t1", title: "Submit Q3 fleet proposal",      dueDate: daysFromNow(2), status: "open", originActivity: "Leadership Check-In", originActivityId: "pf-1" },
@@ -373,11 +417,22 @@ export const mockAccountDetails: Record<string, AccountDetail> = {
     relatedAccountCount: 14,
     lastVisitSummary:
       "Visited today. Discussed new fleet acquisition coming in Q3. Manager hinted at budget availability for an expanded service contract — strong opportunity to upsell.",
-    ideasForThisTime: [
-      "Follow up on Q3 fleet expansion proposal",
-      "Introduce premium service tier options",
-      "Ask about satisfaction with current turnaround times",
-      "Check on status of pending invoice from last month",
+    coachingPoints: [
+      {
+        kind: "concern", title: "Close out last month's invoice", detail: "Overdue · Clear it before upselling",
+        body: "There's an invoice from last month still open. Clear it before pitching a bigger contract so the conversation starts clean.",
+        related: [{ type: "action-item", actionItemId: "pg-t2" }, { type: "activity", activityId: "pg-2" }],
+      },
+      {
+        kind: "growth", title: "Bring premium service tier options", detail: "The manager hinted at budget for more",
+        body: "The manager hinted at budget for an expanded service contract to cover the Q3 fleet. Premium tier options give him something concrete to take upstairs.",
+        related: [{ type: "action-item", actionItemId: "pg-t1" }, { type: "activity", activityId: "pg-1" }],
+      },
+      {
+        kind: "orders", title: "Confirm the Q3 fleet arrival date", detail: "Service contract timing hangs on it",
+        body: "The new trucks arrive sometime in Q3. Pin down the date so the expanded contract starts when they do, not after.",
+        related: [{ type: "activity", activityId: "pg-1" }],
+      },
     ],
     actionItems: [
       { id: "pg-t1", title: "Send expanded contract proposal", dueDate: daysFromNow(3),  status: "open", originActivity: "Fleet Expansion",   originActivityId: "pg-1" },
@@ -394,11 +449,22 @@ export const mockAccountDetails: Record<string, AccountDetail> = {
     relatedAccountCount: 0,
     lastVisitSummary:
       "Visited 3 months ago. Spoke briefly with the service manager, Ray Navarro. They've been working through a transition in their parts supply chain and are open to exploring options. No urgency yet, but the door is open.",
-    ideasForThisTime: [
-      "Re-engage Ray — it's been a while since the last visit",
-      "Ask about how the supply chain transition played out",
-      "Introduce our delivery SLA as a differentiator",
-      "Find out if they have any fleet expansion planned for next year",
+    coachingPoints: [
+      {
+        kind: "people", title: "Reconnect with Ray first", detail: "Three months since the last visit",
+        body: "It's been three months since you saw Ray, and the last check-in was a short call. Ask how things are going before talking supply.",
+        related: [{ type: "contact", name: "Ray Navarro", role: "Service Manager" }, { type: "activity", activityId: "ds-2" }],
+      },
+      {
+        kind: "orders", title: "Ask how the supply transition went", detail: "They were mid-change last time",
+        body: "They were changing parts suppliers when you last visited. If the change went badly, that's your opening.",
+        related: [{ type: "activity", activityId: "ds-1" }, { type: "contact", name: "Ray Navarro", role: "Service Manager" }],
+      },
+      {
+        kind: "promise", title: "Confirm the Q4 review date", detail: "You said you'd call · Overdue",
+        body: "You told Ray you'd call to lock in a Q4 review. It's three days late; doing it in person fixes that.",
+        related: [{ type: "action-item", actionItemId: "ds-t3" }, { type: "action-item", actionItemId: "ds-t2" }],
+      },
     ],
     actionItems: [
       { id: "ds-t1", title: "Send follow-up intro deck",     dueDate: daysFromNow(3),  status: "open", originActivity: "Discovery Visit", originActivityId: "ds-1" },
@@ -431,11 +497,22 @@ export const mockAccountDetails: Record<string, AccountDetail> = {
     relatedAccountCount: 2,
     lastVisitSummary:
       "Visited 30 days ago. Sandra mentioned the team has been evaluating three vendors — we're the frontrunner. Budget is approved. Main concern is implementation timeline.",
-    ideasForThisTime: [
-      "Present implementation timeline to address concerns",
-      "Offer a phased rollout option",
-      "Introduce Sandra to our customer success lead",
-      "Ask about any remaining internal stakeholders to align",
+    coachingPoints: [
+      {
+        kind: "concern", title: "Walk Sandra through the timeline", detail: "Implementation is her one concern",
+        body: "Sandra's team picked us as frontrunner, and the budget is approved. The implementation timeline is the only thing still holding up a decision.",
+        related: [{ type: "risk", label: "Decision stalls on implementation timeline", meta: "$95K" }, { type: "action-item", actionItemId: "it-t1" }, { type: "activity", activityId: "it-1" }],
+      },
+      {
+        kind: "growth", title: "Have a phased rollout option ready", detail: "Lowers the risk of switching vendors",
+        body: "A phased rollout lets Sandra start with one department and expand. It answers the timeline concern and opens the door to the full rollout.",
+        related: [{ type: "action-item", actionItemId: "it-t4" }, { type: "activity", activityId: "it-2" }],
+      },
+      {
+        kind: "people", title: "Intro Sandra to customer success", detail: "We're the frontrunner · Make it personal",
+        body: "Putting a face on post-sale support makes switching feel safer. Sandra's two department leads were positive at the first meeting; invite them too.",
+        related: [{ type: "action-item", actionItemId: "it-t2" }, { type: "contact", name: "Sandra Perez", role: "Operations Director" }, { type: "activity", activityId: "it-3" }],
+      },
     ],
     actionItems: [
       { id: "it-t1", title: "Share implementation timeline",    dueDate: null,           status: "open", originActivity: "Vendor Review", originActivityId: "it-1" },
@@ -454,11 +531,22 @@ export const mockAccountDetails: Record<string, AccountDetail> = {
     relatedAccountCount: 14,
     lastVisitSummary:
       "Visited 3 weeks ago. Toured the facility and met the new ops manager. Team is settling in well — discussed Q3 service needs and flagged some potential volume growth.",
-    ideasForThisTime: [
-      "Follow up on Q3 service volume estimate",
-      "Introduce volume discount options",
-      "Check in on the new ops manager's onboarding",
-      "Confirm any outstanding support tickets",
+    coachingPoints: [
+      {
+        kind: "growth", title: "Get the Q3 volume estimate", detail: "They flagged growth on the facility tour",
+        body: "On the facility tour, the team flagged more service volume coming in Q3. An estimate lets you send the volume discount sheet with real numbers.",
+        related: [{ type: "action-item", actionItemId: "pf-flag-t1" }, { type: "action-item", actionItemId: "pf-flag-t3" }, { type: "activity", activityId: "pf-flagstaff-1" }],
+      },
+      {
+        kind: "people", title: "Check in on the new ops manager", detail: "Three weeks into the role",
+        body: "The new ops manager is three weeks in. Asking how they're settling in builds the relationship you'll rely on next year.",
+        related: [{ type: "action-item", actionItemId: "pf-flag-t2" }, { type: "activity", activityId: "pf-flagstaff-2" }],
+      },
+      {
+        kind: "orders", title: "Clear open support tickets first", detail: "Clean slate before a volume ask",
+        body: "Make sure there are no open support tickets before asking for more volume. A clean service record makes the ask easy.",
+        related: [{ type: "activity", activityId: "pf-flagstaff-1" }],
+      },
     ],
     actionItems: [
       { id: "pf-flag-t1", title: "Send Q3 service estimate",    dueDate: daysFromNow(5), status: "open", originActivity: "On-site Visit", originActivityId: "pf-flagstaff-1" },
@@ -475,11 +563,22 @@ export const mockAccountDetails: Record<string, AccountDetail> = {
     relatedAccountCount: 1,
     lastVisitSummary:
       "Last visited over a year ago. Tom was friendly but noncommittal — mentioned they'd been getting by with their current setup. Re-engagement should focus on what's changed in their business.",
-    ideasForThisTime: [
-      "Ask what's changed in their business since last visit",
-      "Lead with new product improvements since last conversation",
-      "Offer a no-pressure demo of the latest service tier",
-      "Reconnect with Tom personally before pitching anything",
+    coachingPoints: [
+      {
+        kind: "people", title: "Reconnect with Tom before pitching", detail: "Last visit was over a year ago",
+        body: "It's been more than a year. Tom was friendly but noncommittal last time, so start with the relationship, not the product.",
+        related: [{ type: "contact", name: "Tom Hadley", role: "Owner" }, { type: "activity", activityId: "rb-1" }],
+      },
+      {
+        kind: "growth", title: "Ask about the new service bays", detail: "He mentioned expanding them",
+        body: "Tom said they'd expanded their service bays. More bays means more parts, and that's the opening for a demo.",
+        related: [{ type: "activity", activityId: "rb-2" }, { type: "action-item", actionItemId: "rb-t2" }],
+      },
+      {
+        kind: "promise", title: "Send the re-engagement email", detail: "Set up the demo before you leave",
+        body: "You planned a re-engagement email after the last visit and it never went out. Send it today, with a demo date in it.",
+        related: [{ type: "action-item", actionItemId: "rb-t1" }, { type: "action-item", actionItemId: "rb-t2" }],
+      },
     ],
     actionItems: [
       { id: "rb-t1", title: "Send re-engagement email", dueDate: null,            status: "open", originActivity: "Re-engagement Visit", originActivityId: "rb-1" },
@@ -506,11 +605,22 @@ export const mockAccountDetails: Record<string, AccountDetail> = {
     relatedAccountCount: 0,
     lastVisitSummary:
       "Stopped in unannounced while in the area. Dana was between events but gave me 20 minutes. They manage a large fleet of catering vans and party vehicles — currently buying supplies through a local distributor with inconsistent pricing. She seemed genuinely interested but wants to see numbers before committing to any conversation.",
-    ideasForThisTime: [
-      "Come in with a side-by-side comparison on pricing vs. their current supplier",
-      "Ask how many vehicles they're running and what the service intervals look like",
-      "Find out if Dana is the only decision maker or if there's a business partner involved",
-      "Mention the fleet account tier — volume discounts could be a real hook here",
+    coachingPoints: [
+      {
+        kind: "promise", title: "Bring Dana the pricing comparison", detail: "She wants numbers before any next step",
+        body: "Dana said she'd keep talking once she saw numbers. A side-by-side against her local distributor is the thing that earns the next meeting.",
+        related: [{ type: "action-item", actionItemId: "hea-t1" }, { type: "activity", activityId: "hea-1" }, { type: "contact", name: "Dana Whitfield", role: "Owner" }],
+      },
+      {
+        kind: "growth", title: "Count their vans and intervals", detail: "Sizes the fleet tier discount",
+        body: "Catering vans and party vehicles run hard on event weekends. The vehicle count and service intervals decide whether the fleet tier discount applies.",
+        related: [{ type: "action-item", actionItemId: "hea-t3" }, { type: "action-item", actionItemId: "hea-t2" }],
+      },
+      {
+        kind: "people", title: "Ask if she has a business partner", detail: "She may not be the only decision maker",
+        body: "Dana runs the business day to day, but she mentioned “we” when talking about suppliers. Find out who else signs off before you send a proposal.",
+        related: [{ type: "contact", name: "Dana Whitfield", role: "Owner" }, { type: "activity", activityId: "hea-2" }],
+      },
     ],
     actionItems: [
       { id: "hea-t1", title: "Send fleet pricing comparison",       dueDate: null,            status: "open", originActivity: "Drop-In Visit", originActivityId: "hea-1" },
@@ -537,11 +647,22 @@ export const mockAccountDetails: Record<string, AccountDetail> = {
     relatedAccountCount: 6,
     lastVisitSummary:
       "Visited 2 weeks ago. Patricia walked me through their regional fleet footprint — 400+ vehicles across 3 states. They're actively evaluating new parts suppliers after a rough Q1 with their current vendor.",
-    ideasForThisTime: [
-      "Ask about their Q3 restocking schedule",
-      "Pitch the vendor-managed inventory model",
-      "Get intro to their procurement lead",
-      "Confirm decision timeline before end of quarter",
+    coachingPoints: [
+      {
+        kind: "concern", title: "Confirm the decision timeline", detail: "They want a new vendor this quarter",
+        body: "After a rough Q1 with their current vendor, they're evaluating replacements now. Pin down when they'll decide so the proposal lands in time.",
+        related: [{ type: "risk", label: "Incumbent may win back the account if we're slow" }, { type: "activity", activityId: "swc-1" }],
+      },
+      {
+        kind: "growth", title: "Bring the managed-inventory pitch", detail: "400+ vehicles across three states",
+        body: "With more than 400 vehicles across three states, vendor-managed inventory takes stocking off their plate. It's also the biggest deal on this account.",
+        related: [{ type: "action-item", actionItemId: "swc-t2" }, { type: "action-item", actionItemId: "swc-t1" }],
+      },
+      {
+        kind: "people", title: "Ask for an intro to procurement", detail: "Patricia isn't the final signer",
+        body: "Patricia owns the fleet, but procurement signs. An intro now saves a week when the proposal goes out.",
+        related: [{ type: "contact", name: "Patricia Delgado", role: "VP of Fleet Operations" }, { type: "activity", activityId: "swc-1" }],
+      },
     ],
     actionItems: [
       { id: "swc-t1", title: "Send regional coverage map", dueDate: daysFromNow(7),  status: "open", originActivity: "Site Visit", originActivityId: "swc-1" },

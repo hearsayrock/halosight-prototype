@@ -3,7 +3,9 @@
 /**
  * FLUTTER HANDOFF: InsightCard
  * Widget: StatefulWidget (thumbs-down toggle, sources expander)
- * Data: eyebrow + body (string = prose, string[] = bullets) from AccountDetail.lastVisitSummary / ideasForThisTime
+ * Data: eyebrow + body (string = prose, CoachingPoint[] = coaching rows) from AccountDetail.lastVisitSummary / coachingPoints
+ * List body: up to five CoachingPoint rows (components/accounts/CoachingPoint.tsx), 12 apart, 12 below the eyebrow.
+ *            With `onOpenPoint`, each row is a button that opens the CoachingDrawer at that point.
  * Flutter equivalent: account_insight_card.dart
  * Loading: `loading` swaps the body for InsightCardLoader (sparkle + cycling status lines) and hides the footer; the real body cross-fades in.
  * Footer: hairline, then copy + thumbs-down always. Sources and the read-aloud / ask-AI
@@ -20,6 +22,8 @@ import Icon from "@/components/ui/Icon";
 import ThumbsDownIcon from "@/components/ui/ThumbsDownIcon";
 import { motion } from "framer-motion";
 import InsightCardLoader from "@/components/accounts/InsightCardLoader";
+import CoachingPoint from "@/components/accounts/CoachingPoint";
+import type { CoachingPoint as CoachingPointData } from "@/lib/types";
 
 interface SourceBadge {
   type: "meeting" | "call" | "note";
@@ -29,8 +33,8 @@ interface InsightCardProps {
   eyebrow: string;
   /** If provided, renders "Visited X" meta in the header right */
   visitedDaysAgo?: number;
-  /** String = prose paragraph. String[] = teal-bullet list. */
-  body: string | string[];
+  /** String = prose paragraph. CoachingPoint[] = coaching rows (max five shown). */
+  body: string | CoachingPointData[];
   sources?: SourceBadge[];
   /** Sources badges + expander on the footer's left. Off for the first handoff. */
   showSources?: boolean;
@@ -40,6 +44,8 @@ interface InsightCardProps {
   loading?: boolean;
   /** Status lines the loader cycles through. */
   loadingMessages?: string[];
+  /** Coaching rows become buttons; called with the tapped row's index. */
+  onOpenPoint?: (index: number) => void;
 }
 
 const SOURCE_ICON: Record<SourceBadge["type"], string> = {
@@ -63,6 +69,7 @@ export default function InsightCard({
   showAiActions = false,
   loading = false,
   loadingMessages,
+  onOpenPoint,
 }: InsightCardProps) {
   const [thumbsDown, setThumbsDown] = useState(false);
   const [sourcesOpen, setSourcesOpen] = useState(false);
@@ -70,8 +77,9 @@ export default function InsightCard({
   const [seenLoading, setSeenLoading] = useState(loading);
   if (loading && !seenLoading) setSeenLoading(true);
 
-  const isBullets = Array.isArray(body);
-  const bodyText = isBullets ? (body as string[]).join("\n") : (body as string);
+  const points = Array.isArray(body) ? body.slice(0, 5) : null;
+  const isList = points !== null;
+  const bodyText = points ? points.map((p) => (p.detail ? `${p.title} (${p.detail})` : p.title)).join("\n") : (body as string);
 
   // "Visited X days ago" meta with conditional colour
   let visitedLabel: React.ReactNode = null;
@@ -109,7 +117,7 @@ export default function InsightCard({
         padding: "var(--spacing-4)",
         display: "flex",
         flexDirection: "column",
-        gap: isBullets ? 10 : 8,
+        gap: isList ? 10 : 8,
       }}
     >
       {/* Header row */}
@@ -136,34 +144,13 @@ export default function InsightCard({
         initial={seenLoading ? { opacity: 0 } : false}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.3 }}
-        style={{ display: "flex", flexDirection: "column", gap: isBullets ? 10 : 8 }}
+        style={{ display: "flex", flexDirection: "column", gap: isList ? 10 : 8 }}
       >
       {/* Body */}
-      {isBullets ? (
-        <div style={{ display: "flex", flexDirection: "column", gap: 9 }}>
-          {(body as string[]).map((item, i) => (
-            <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: 9 }}>
-              <span
-                style={{
-                  width: 4,
-                  height: 4,
-                  borderRadius: "var(--radius-full)",
-                  background: "var(--md-sys-color-brand-teal)",
-                  flexShrink: 0,
-                  marginTop: 11,
-                }}
-              />
-              <span
-                style={{
-                  fontSize: 17,
-                  lineHeight: 1.5,
-                  color: "var(--md-sys-color-text-secondary)",
-                  fontFamily: "var(--font-sans)",
-                }}
-              >
-                {item}
-              </span>
-            </div>
+      {points ? (
+        <div style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-3)", marginTop: 2 }}>
+          {points.map((point, i) => (
+            <CoachingPoint key={i} kind={point.kind} title={point.title} detail={point.detail} onPress={onOpenPoint ? () => onOpenPoint(i) : undefined} />
           ))}
         </div>
       ) : (

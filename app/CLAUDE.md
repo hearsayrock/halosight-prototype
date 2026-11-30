@@ -26,6 +26,9 @@ If the component exists, **use it**. Do not re-implement inline.
 - Sheets: `Drawer` / `DrawerPanel` + `DrawerBackdrop`. Confirmations: `AlertDialog`. Feedback: `Toast` (`useToast()`), inline messages: `Banner`
 - Text entry: `TextField` (every input and textarea; states default / active / filled; never a raw `<input>` or `<textarea>`). Fields and bars: `SearchField` (a TextField with a search icon), `SectionHeader`, `IconButton`, `Tabs`, `ListCard`, `ThinkingDots`
 
+## Text Wrapping — always enforced
+- **No orphans.** `text-wrap: pretty` is set globally in `app/globals.css` (headings get `balance`). Never override `text-wrap` in a component, and never patch one string with `<br>` or `&nbsp;`. Flutter equivalent: `noOrphans()` in the shared text widget (`docs/flutter-handoff.md`).
+
 ## Accessibility — always enforced
 - **Body / supporting text minimum: `--md-sys-color-text-muted` (#8B94A8)** — never use `--md-sys-color-text-disabled` for readable content, only for placeholders and truly inactive controls
 - **`--md-sys-color-text-disabled` (#5D667A) is for placeholders and disabled states only** — it does not pass WCAG AA contrast on dark surfaces and must not be used for descriptive or informational text

@@ -30,6 +30,9 @@ import KebabMenu from "@/components/ui/KebabMenu";
 import IconButton from "@/components/ui/IconButton";
 import { AiChatIcon } from "@/components/ui/CustomIcons";
 import InsightCard from "@/components/accounts/InsightCard";
+import CoachingDrawer from "@/components/accounts/CoachingDrawer";
+import GrowProtectCards from "@/components/accounts/GrowProtectCards";
+import { useActionItemDrawer } from "@/lib/context/ActionItemDrawerContext";
 import { useAccountChat } from "@/lib/context/ChatContext";
 import ConvertToAccountSheet from "@/components/accounts/ConvertToAccountSheet";
 import Tabs from "@/components/ui/Tabs";
@@ -49,7 +52,7 @@ import { systemAccountReps } from "@/lib/mock-data/system-accounts";
 import { useActionItems } from "@/lib/context/ActionItemsContext";
 import { useCapture } from "@/lib/context/CaptureContext";
 import { useAccountState } from "@/lib/context/AccountStateContext";
-import type { ActivityItem } from "@/lib/types";
+import type { ActivityItem, CoachingPoint } from "@/lib/types";
 
 // ── Activity card ─────────────────────────────────────────────────────────────
 
@@ -80,6 +83,9 @@ function AccountDetailPageContent({ params }: { params: Promise<{ id: string }> 
   const [scrolledPast, setScrolledPast] = useState(false);
   const [scrollingUp, setScrollingUp] = useState(false);
   const [showInfoSheet, setShowInfoSheet] = useState(false);
+  const [coachingOpen, setCoachingOpen] = useState(false);
+  const [coachingFocus, setCoachingFocus] = useState(0);
+  const actionItemDrawer = useActionItemDrawer();
 
   const { getItems, updateItem } = useActionItems();
   const [completedItemIds, setCompletedItemIds] = useState<string[]>([]);
@@ -194,14 +200,24 @@ function AccountDetailPageContent({ params }: { params: Promise<{ id: string }> 
 
   const DEMO_CAPTURE_OVERVIEW = {
     lastVisitSummary: "Sandra confirmed they're moving forward with the partnership and asked for a formal proposal by end of next week. A competitor came in 15% lower, but our support model stood out as the differentiator.",
-    ideasForThisTime: [
-      "Send Marcus (IT lead) an intro email and loop him into the proposal process",
-      "Deliver the formal proposal by Friday — price, timeline, and onboarding plan",
-      "Follow up on the competitor quote gap with a support-tier comparison",
-    ],
+    coachingPoints: [
+      {
+        kind: "promise", title: "Get Sandra the proposal by Friday", detail: "Price, timeline and onboarding plan",
+        body: "Sandra confirmed they're moving forward and asked for a formal proposal by end of next week. Price, timeline and onboarding plan all need to be in it.",
+      },
+      {
+        kind: "concern", title: "Have the support tiers side by side", detail: "A competitor came in 15% lower",
+        body: "A competitor came in 15% lower. Our support model is what stood out, so show exactly what each tier includes next to their quote.",
+      },
+      {
+        kind: "people", title: "Loop in Marcus from IT", detail: "Send him an intro before the proposal lands",
+        body: "Marcus leads IT and will review onboarding. An intro before the proposal arrives means he's an ally, not a surprise reviewer.",
+      },
+    ] satisfies CoachingPoint[],
   };
 
   const detail = mockAccountDetails[id];
+  const coachingPoints = detail?.coachingPoints ?? DEMO_CAPTURE_OVERVIEW.coachingPoints;
   const mockAccount = mockAccounts.find((a) => a.id === id);
   // True for system/CRM accounts not in the rep's Halosight portfolio
   const isExternalAccount = !mockAccount;
@@ -540,8 +556,17 @@ function AccountDetailPageContent({ params }: { params: Promise<{ id: string }> 
                   body={detail?.lastVisitSummary ?? DEMO_CAPTURE_OVERVIEW.lastVisitSummary}
                 />
                 <InsightCard
-                  eyebrow="Ideas for Next Time"
-                  body={detail?.ideasForThisTime ?? DEMO_CAPTURE_OVERVIEW.ideasForThisTime}
+                  eyebrow="Coaching Points"
+                  body={coachingPoints}
+                  onOpenPoint={(index) => { setCoachingFocus(index); setCoachingOpen(true); }}
+                />
+                <GrowProtectCards
+                  accountId={id}
+                  activities={detail?.recentActivity ?? []}
+                  actionItems={actionItems}
+                  pendingActionItemId={pendingItemId}
+                  onCompleteActionItem={handleComplete}
+                  onOpenActivity={(activityId) => router.push(`/relationships/${id}/activity/${activityId}`)}
                 />
               </div>
             ) : (
@@ -667,6 +692,19 @@ function AccountDetailPageContent({ params }: { params: Promise<{ id: string }> 
           onConverted={() => router.push("/relationships")}
         />
       )}
+
+      {/* Coaching drawer: opens from the Coaching Points card, at the row that was tapped */}
+      <CoachingDrawer
+        open={coachingOpen}
+        onClose={() => setCoachingOpen(false)}
+        points={coachingPoints}
+        focusIndex={coachingFocus}
+        actionItems={allActionItems}
+        activities={detail?.recentActivity ?? []}
+        onOpenActionItem={(itemId) => { setCoachingOpen(false); actionItemDrawer.open(id, itemId, () => handleComplete(itemId)); }}
+        onOpenActivity={(activityId) => { setCoachingOpen(false); router.push(`/relationships/${id}/activity/${activityId}`); }}
+        onAskAi={() => { setCoachingOpen(false); openChat(account.name); }}
+      />
 
       {/* Completion toast */}
       <CompletionToast

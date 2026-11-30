@@ -57,9 +57,40 @@ export interface ActionItem {
 /** Where an action item came from. Items with no origin type show no icon. */
 export type ActionItemOriginType = "meeting" | "spoken-note";
 
+/**
+ * One AI coaching point for the next visit. `kind` is its category and picks the icon and color:
+ * concern = a problem putting the account at risk (flag, coral) · growth = an expansion opening (briefcase, teal) ·
+ * people = a relationship moment worth naming (heart, pink) · orders = an order, delivery or service question (truck, indigo) ·
+ * promise = something the rep said they would do (send, neutral).
+ */
+export type CoachingPointKind = "concern" | "growth" | "people" | "orders" | "promise";
+
+/**
+ * A record a coaching point is based on, listed under "Related" in the coaching drawer.
+ * Action items and activities point at records on the same account by id; risks and contacts carry their own text.
+ */
+export type CoachingRelated =
+  | { type: "risk"; label: string; meta?: string }
+  | { type: "action-item"; actionItemId: string }
+  | { type: "contact"; name: string; role?: string }
+  | { type: "activity"; activityId: string };
+
+export interface CoachingPoint {
+  kind: CoachingPointKind;
+  /** Imperative, one line: about 35 characters at most: "Give Dana the sync fix date". */
+  title: string;
+  /** The reason, one short line, shown on the Overview card: "Renewal is Nov 30 · She asked last visit". */
+  detail?: string;
+  /** Two to four sentences shown in the coaching drawer: what happened, and why it matters on this visit. */
+  body?: string;
+  /** The records behind the point, in the drawer's "Related" list. */
+  related?: CoachingRelated[];
+}
+
 export interface AccountDetail extends Account {
   lastVisitSummary: string;
-  ideasForThisTime: string[];
+  /** Three is the target; the card shows at most five. */
+  coachingPoints: CoachingPoint[];
   recentActivity: ActivityItem[];
   actionItems: ActionItem[];
   relatedAccountCount: number;
@@ -138,6 +169,53 @@ export interface Opportunity {
   text: string;
   estimatedValue?: number;
   status: "pending" | "accepted" | "rejected";
+}
+
+// ── Account opportunities and risks (Grow / Protect) ───────────────────────────
+// Live, account-level records (Salesforce Opportunity, and a Halosight risk record). Not the same as the
+// capture-review `Risk` / `Opportunity` above, which are pending AI extractions from a single visit.
+
+/** A line from a visit or call that backs up an opportunity or risk. Drawn as a dot on the record's timeline. */
+export interface RecordEvidence {
+  /** ActivityItem.id on the same account. */
+  activityId: string;
+  quote: string;
+  speaker: string;
+}
+
+/** Salesforce's default opportunity stages, in order. */
+export type OpportunityStage = "prospecting" | "qualification" | "needs-analysis" | "proposal" | "negotiation" | "closed-won";
+
+export interface AccountOpportunity {
+  id: string;
+  accountId: string;
+  title: string;
+  description: string;
+  /** Whole dollars. */
+  amount: number;
+  stage: OpportunityStage;
+  openedDate: Date;
+  closeDate: Date;
+  evidence: RecordEvidence[];
+  /** ActionItem ids on the same account. */
+  actionItemIds: string[];
+}
+
+export type RiskSeverity = "high" | "medium" | "low";
+export type RiskUrgency = "immediate" | "soon" | "monitor";
+
+export interface AccountRisk {
+  id: string;
+  accountId: string;
+  title: string;
+  description: string;
+  severity: RiskSeverity;
+  urgency: RiskUrgency;
+  /** Whole dollars. Unset until the rep adds it ("Add $ at risk"). */
+  amountAtRisk?: number;
+  identifiedDate: Date;
+  evidence: RecordEvidence[];
+  actionItemIds: string[];
 }
 
 export interface FollowUp {

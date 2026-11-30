@@ -111,6 +111,7 @@ When adding a reusable component, update `docs/component-architecture.md` if it 
 - Preserve the dark operational visual language unless the user explicitly asks for a new direction.
 - Primary action color is coral. Secondary/info accent is blue.
 - Use Barlow as the primary UI typeface.
+- No orphans: wrapped text never ends with one word alone on its last line. The prototype enforces it globally with `text-wrap: pretty` in `app/app/globals.css`; Flutter must do it in the shared text widget (`noOrphans()`, see `docs/flutter-handoff.md`). Never fix it per string with `<br>` or `&nbsp;`.
 - Keep the experience calm, dense enough for working users, and easy to scan.
 - Do not make the app feel like a traditional CRM form interface.
 - Avoid decorative UI that does not help the field-sales workflow.

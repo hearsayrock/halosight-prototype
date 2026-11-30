@@ -45,7 +45,8 @@ All routes navigate to `/accounts` (auth is bypassed in prototype).
 - Account type label (CORPORATE / BRANCH / ACCOUNT)
 - Account name display
 - Related accounts count
-- Overview tab: Last Time summary + Ideas for this Time
+- Overview tab: Last Time summary + Coaching Points (tap a point to open the coaching drawer: full explanation, related records, ask AI, feedback)
+- Overview tab: Grow / Protect cards under Coaching Points. Swipe a card for one page per record; tap the summary for the list drawer or a record page for that record. In a record: change the stage (opportunity) or severity / urgency (risk), tap timeline dots for the visit quotes behind it, open linked action items or visits, page with Previous / Next, resolve or dismiss a risk (with Undo). The interaction page shows the same pair above Action Items, filtered to records that visit backs up.
 - Activity tab: interaction history list with transcript links
 - Capture Meeting CTA
 
@@ -140,7 +141,7 @@ Currently shows basic activity rows. Full version should include:
 These are scripted walkthroughs suitable for product demos:
 
 ### Demo A: "The Rep's Morning"
-1. Open app → see "Ideas for this Time" for next account
+1. Open app → see "Coaching Points" for next account
 2. Drive to ProFleet Glendale → "Visited Today" shows on list
 3. Tap account → see pre-visit brief
 4. Finish visit → Capture Meeting

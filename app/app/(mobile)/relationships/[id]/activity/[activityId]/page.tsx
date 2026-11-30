@@ -29,6 +29,7 @@ import AddActionItemSheet from "@/components/accounts/AddActionItemSheet";
 import CompletionToast from "@/components/ui/CompletionToast";
 import NoteSheet from "@/components/ui/NoteSheet";
 import ActionItemList, { ActionItemsHeader } from "@/components/accounts/ActionItemList";
+import GrowProtectCards from "@/components/accounts/GrowProtectCards";
 import { mockAccounts, mockAccountDetails } from "@/lib/mock-data/accounts";
 import { useActionItems } from "@/lib/context/ActionItemsContext";
 import type { ActionItem, ActivityItem } from "@/lib/types";
@@ -1060,6 +1061,21 @@ function InteractionDetailPageContent({
                 Tap any text to edit
               </span>
             </div>
+          </div>
+        )}
+
+        {/* Grow / Protect: the account's opportunities and risks this interaction backs up */}
+        {!isNewCapture && (
+          <div style={{ padding: "28px 20px 0" }}>
+            <GrowProtectCards
+              accountId={id}
+              activityId={activityId}
+              activities={detail?.recentActivity ?? []}
+              actionItems={allActionItems.filter((i) => !completedItemIds.includes(i.id))}
+              pendingActionItemId={pendingItemId}
+              onCompleteActionItem={handleComplete}
+              onOpenActivity={(aid) => { if (aid !== activityId) router.push(`/relationships/${id}/activity/${aid}`); }}
+            />
           </div>
         )}
 
