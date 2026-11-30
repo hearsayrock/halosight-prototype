@@ -51,6 +51,5 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add app/tokens/generated/
-          # Only commit if there are actual changes
-          git diff --staged --quiet || git commit -m "chore: regenerate tokens CSS from tokens.json [skip ci]"
-          git push
+          # Only commit and push if there are actual changes
+          git diff --staged --quiet || { git commit -m "chore: regenerate tokens CSS from tokens.json [skip ci]" && git push; }
