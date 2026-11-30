@@ -53,9 +53,31 @@ Extends `Account` with AI-generated content for the detail screen.
 ```ts
 interface AccountDetail extends Account {
   lastVisitSummary: string;       // AI-generated summary of most recent visit
-  ideasForThisTime: string[];     // AI-generated conversation starters
+  coachingPoints: CoachingPoint[]; // AI coaching for the next visit (3 target, 5 max)
   recentActivity: ActivityItem[]; // Ordered history of interactions
   relatedAccountCount: number;    // Total children + related
+}
+```
+
+`CoachingPoint` is one row in the "Coaching Points" card, and one entry in the coaching drawer:
+
+```ts
+type CoachingPointKind = "concern" | "growth" | "people" | "orders" | "promise";
+// concern = a problem putting the account at risk · growth = an expansion opening · people = a relationship moment
+// orders = an order, delivery or service question · promise = something the rep said they would do
+
+type CoachingRelated =                 // the records behind a point (its provenance)
+  | { type: "risk"; label: string; meta?: string }
+  | { type: "action-item"; actionItemId: string }   // an ActionItem on the same account
+  | { type: "contact"; name: string; role?: string }
+  | { type: "activity"; activityId: string };       // an ActivityItem on the same account
+
+interface CoachingPoint {
+  kind: CoachingPointKind;
+  title: string;                // Imperative, one line: "Give Dana the sync fix date"
+  detail?: string;              // Card: the reason, one line
+  body?: string;                // Drawer: two to four sentences, what happened and why it matters now
+  related?: CoachingRelated[];  // Drawer: "Related" list
 }
 ```
 
@@ -229,6 +251,55 @@ interface CrmUpdate {
   status: "pending" | "accepted" | "rejected";
 }
 ```
+
+---
+
+### AccountOpportunity and AccountRisk (Grow / Protect)
+
+Live, account-level records behind the Grow and Protect cards. They are not the capture-review `Opportunity` / `Risk` above (those are pending AI extractions from one visit; accepting one would create or update one of these).
+
+```ts
+interface RecordEvidence {          // a line from a visit that backs the record up; one dot on its timeline
+  activityId: string;               // ActivityItem.id on the same account
+  quote: string;
+  speaker: string;
+}
+
+type OpportunityStage = "prospecting" | "qualification" | "needs-analysis" | "proposal" | "negotiation" | "closed-won";
+
+interface AccountOpportunity {
+  id: string;
+  accountId: string;
+  title: string;
+  description: string;
+  amount: number;                   // whole dollars
+  stage: OpportunityStage;          // editable in the drawer
+  openedDate: Date;
+  closeDate: Date;
+  evidence: RecordEvidence[];
+  actionItemIds: string[];          // ActionItem ids on the same account
+}
+
+type RiskSeverity = "high" | "medium" | "low";
+type RiskUrgency = "immediate" | "soon" | "monitor";
+
+interface AccountRisk {
+  id: string;
+  accountId: string;
+  title: string;
+  description: string;
+  severity: RiskSeverity;           // editable in the drawer
+  urgency: RiskUrgency;             // editable in the drawer
+  amountAtRisk?: number;            // unset until the rep adds it ("Add $ at risk")
+  identifiedDate: Date;
+  evidence: RecordEvidence[];
+  actionItemIds: string[];
+}
+```
+
+**Salesforce Objects:** `Opportunity` (stage names are Salesforce's defaults). Risks have no standard object; production would store them as a Halosight custom object linked to the Account.
+
+**Mock data:** `lib/mock-data/accountRecords.ts` (`getAccountOpportunities`, `getAccountRisks`). Every account with detail data has at least one of each, and evidence / action item ids point at that account's real activities and action items. Display order: opportunities by amount, risks by severity then urgency. Formatting lives in `lib/recordFormat.ts`.
 
 ---
 

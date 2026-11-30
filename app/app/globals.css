@@ -57,7 +57,13 @@ html, body {
   -webkit-font-smoothing: antialiased;
   scroll-padding-top: 56px;
   -moz-osx-font-smoothing: grayscale;
+  /* No orphans: never leave one word alone on the last line of wrapped text.
+     Inherited, so every paragraph, label, title and button gets it. See docs/ux-rules.md → Text Wrapping. */
+  text-wrap: pretty;
 }
+
+/* Short display text (titles, dialog headings) balances its lines instead. */
+h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
 
 /* ─── Phone Frame ─────────────────────────────────────────────────────────── */
 

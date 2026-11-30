@@ -24,6 +24,7 @@ import { mockRecentActivities } from "@/lib/mock-data/home";
 import Menu from "@/components/ui/Menu";
 import { AlertCard } from "@/components/ui/AlertDialog";
 import SearchField from "@/components/ui/SearchField";
+import Tabs from "@/components/ui/Tabs";
 import { FilterDropdownPreview, SortFilterPreview, VisitedFilterPreview, KebabMenuPreview } from "@/components/design-system/MenuTriggerPreviews";
 import { FieldCardsPreview, ListeningHeaderPreview, SideButtonsPreview } from "@/components/design-system/AIReviewPreviews";
 import { AccountPickerPreview } from "@/components/design-system/AccountPickerPreview";
@@ -42,6 +43,14 @@ import { UserMessage, AssistantMessage, DraftBlock, ThinkingRow } from "@/compon
 import { EmptyPreview, TypingPreview, ConversationPreview, HistoryPreview, VoicePreview, DockPreview } from "@/components/design-system/ChatPreviews";
 import { CHAT_SAMPLE_TURNS, DRAFT_NOTE } from "@/lib/mock-data/chat";
 import InsightCard from "@/components/accounts/InsightCard";
+import CoachingPoint from "@/components/accounts/CoachingPoint";
+import CoachingPointDetail from "@/components/accounts/CoachingPointDetail";
+import RecordSummaryCard from "@/components/accounts/RecordSummaryCard";
+import RecordGauge from "@/components/accounts/RecordGauge";
+import { RecordListRow } from "@/components/accounts/RecordDrawer";
+import { OpportunityDetail, RiskDetail } from "@/components/accounts/RecordDetail";
+import { getAccountOpportunities, getAccountRisks } from "@/lib/mock-data/accountRecords";
+import { sortOpportunities, sortRisks, SEVERITY_FILL } from "@/lib/recordFormat";
 import InsightCardLoader from "@/components/accounts/InsightCardLoader";
 import InsightLoadingPreview from "@/components/design-system/InsightLoadingPreview";
 import { FeedbackEntryPreview, FeedbackFormPreview } from "@/components/design-system/FeedbackPreviews";
@@ -57,7 +66,7 @@ import ActionItemList, { ActionItemsHeader, type ActionItemEntry } from "@/compo
 import Icon from "@/components/ui/Icon";
 import AccountTypeIcon from "@/components/accounts/AccountTypeIcon";
 import MenuIcon from "@/components/ui/MenuIcon";
-import { mockAccounts } from "@/lib/mock-data/accounts";
+import { mockAccounts, mockAccountDetails } from "@/lib/mock-data/accounts";
 import type { ActivityItem } from "@/lib/types";
 
 // ─── Section anchor IDs ────────────────────────────────────────────────────
@@ -84,6 +93,7 @@ const SECTIONS = [
   { id: "activity-card", label: "Activity Card" },
   { id: "engagements-drawer", label: "Engagements Drawer" },
   { id: "insight-card", label: "Insight Card" },
+  { id: "grow-protect", label: "Grow / Protect" },
   { id: "text-field", label: "Text Field" },
   { id: "filter-pill", label: "Filter Pill" },
   { id: "kebab-menu", label: "More Menu" },
@@ -109,7 +119,7 @@ const COMPONENT_SECTIONS = SECTIONS.filter((section) => TIER_BY_SECTION[section.
 const AREA_BY_SECTION: Record<string, string> = {
   "account-list-item": "Accounts", "action-item-list": "Action items", "action-item-drawer": "Action items",
   "activity-card": "Activity", "engagements-drawer": "Activity", "ai-review": "Capture", "account-picker": "Capture",
-  "account-chat": "Chat", "feedback-widget": "Feedback", "insight-card": "AI insights",
+  "account-chat": "Chat", "feedback-widget": "Feedback", "insight-card": "AI insights", "grow-protect": "Accounts",
 };
 
 // ─── Helpers ───────────────────────────────────────────────────────────────
@@ -1018,54 +1028,87 @@ export default function DesignSystemPage() {
           {pageView === "components" && <>
           {activeComponentId ? (
             <button type="button" onClick={() => setActiveComponentId(null)} className="mb-6 rounded-full px-4 py-2 text-sm font-semibold" style={{ background: "var(--md-sys-color-dark-secondary)", color: "var(--md-sys-color-neonindigo)" }}>← All components</button>
-          ) : <div id="component-catalog" className="mb-8 rounded-2xl p-5" style={{ background: "var(--md-sys-color-dark-secondary)", border: "1px solid var(--md-sys-color-dark-tertiary)" }}>
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-              <div><h1 className="text-2xl font-bold" style={{ color: "var(--md-sys-color-text-primary)" }}>Component library</h1><p className="mt-1 text-sm" style={{ color: "var(--md-sys-color-text-muted)" }}>Browse by Atomic tier, search by name, then open a component to inspect its variants and handoff details.</p></div>
-              <input value={catalogQuery} onChange={(e) => setCatalogQuery(e.target.value)} placeholder="Search components" aria-label="Search components" className="h-10 w-full lg:w-72 rounded-full px-4 text-sm outline-none" style={{ background: "var(--md-sys-color-background)", border: "1px solid var(--md-sys-color-dark-tertiary)", color: "var(--md-sys-color-text-primary)" }} />
-            </div>
-            <p className="mt-4 text-xs" style={{ color: "var(--md-sys-color-text-disabled)" }}>{COMPONENT_SECTIONS.filter((item) => (catalogTier === "All" || TIER_BY_SECTION[item.id] === catalogTier) && (catalogArea === "All areas" || (AREA_BY_SECTION[item.id] ?? "Core UI") === catalogArea) && `${item.label} ${item.id} ${AREA_BY_SECTION[item.id] ?? "Core UI"}`.toLowerCase().includes(catalogQuery.trim().toLowerCase())).length} components shown · select a card to open its live examples and implementation notes.</p>
-            <div className="flex gap-2 flex-wrap mt-3" role="group" aria-label="Filter components by Atomic tier">
-              {(["All", "Atoms", "Molecules", "Organisms", "Templates"] as AtomicTier[]).map((tier) => <button key={tier} type="button" onClick={() => setCatalogTier(tier)} className="rounded-full px-3 py-1.5 text-xs font-semibold" style={{ background: catalogTier === tier ? "var(--md-sys-color-neonindigo)" : "var(--md-sys-color-dark-tertiary)", color: catalogTier === tier ? "var(--md-sys-color-text-on-accent)" : "var(--md-sys-color-text-muted)" }}>{tier}{tier === "Templates" ? " · coming later" : ""}</button>)}
-            </div>
-            <div className="flex gap-2 flex-wrap mt-3" role="group" aria-label="Filter components by product area">
-              {["All areas", "Accounts", "Action items", "Activity", "Capture", "Chat", "Feedback", "AI insights", "Core UI"].map((area) => <button key={area} type="button" onClick={() => setCatalogArea(area)} className="rounded-full px-3 py-1.5 text-xs" style={{ background: catalogArea === area ? "var(--md-sys-color-dark-tertiary)" : "transparent", color: catalogArea === area ? "var(--md-sys-color-text-primary)" : "var(--md-sys-color-text-muted)", border: "1px solid var(--md-sys-color-dark-tertiary)" }}>{area}</button>)}
-            </div>
-            <div className="mt-5 space-y-6">
-              {(["Atoms", "Molecules", "Organisms", "Templates"] as const).filter((tier) => catalogTier === "All" || catalogTier === tier).map((tier) => {
-                const items = COMPONENT_SECTIONS.filter((item) => TIER_BY_SECTION[item.id] === tier && (catalogArea === "All areas" || (AREA_BY_SECTION[item.id] ?? "Core UI") === catalogArea) && `${item.label} ${item.id} ${AREA_BY_SECTION[item.id] ?? "Core UI"}`.toLowerCase().includes(catalogQuery.trim().toLowerCase()));
-                if (!items.length) return null;
-                return <section key={tier} aria-label={tier}>
-                  <h2 className="mb-3 text-xs font-bold uppercase tracking-wider" style={{ color: "var(--md-sys-color-text-disabled)" }}>{tier} <span>({items.length})</span></h2>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
-                    {items.map((item) => (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => {
-                          setActiveComponentId(item.id);
-                          requestAnimationFrame(() => {
-                            document.getElementById(item.id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-                          });
-                        }}
-                        className="text-left rounded-xl p-4 transition-colors hover:border-[var(--md-sys-color-neonindigo)]"
-                        style={{ background: "var(--md-sys-color-background)", border: "1px solid var(--md-sys-color-dark-tertiary)" }}
-                      >
-                        <span className="flex items-center justify-between gap-2">
-                          <strong className="text-sm" style={{ color: "var(--md-sys-color-text-primary)" }}>{item.label}</strong>
-                          <span className="text-[10px] uppercase tracking-wide" style={{ color: "var(--md-sys-color-neonindigo)" }}>{tier}</span>
-                        </span>
-                        <span className="mt-1 block text-xs" style={{ color: "var(--md-sys-color-text-disabled)" }}>
-                          {AREA_BY_SECTION[item.id] || "Core UI"} · Open live preview and handoff details →
-                        </span>
-                      </button>
-                    ))}
+          ) : (() => {
+            const areaOf = (id: string) => AREA_BY_SECTION[id] ?? "Core UI";
+            const query = catalogQuery.trim().toLowerCase();
+            const matchesQuery = (item: { id: string; label: string }) => `${item.label} ${item.id} ${areaOf(item.id)}`.toLowerCase().includes(query);
+            const searched = COMPONENT_SECTIONS.filter(matchesQuery);
+            const tierOk = (id: string) => catalogTier === "All" || TIER_BY_SECTION[id] === catalogTier;
+            const areaOk = (id: string) => catalogArea === "All areas" || areaOf(id) === catalogArea;
+            const shown = searched.filter((item) => tierOk(item.id) && areaOk(item.id));
+            const tierTabs = (["All", "Atoms", "Molecules", "Organisms"] as const).map((tier) => ({
+              id: tier,
+              label: `${tier} ${searched.filter((item) => (tier === "All" || TIER_BY_SECTION[item.id] === tier) && areaOk(item.id)).length}`,
+            }));
+            const areas = ["All areas", "Core UI", "Accounts", "Action items", "Activity", "Capture", "Chat", "AI insights", "Feedback"];
+            // Each tier carries one accent: on its eyebrow, its count, and a row's index on hover.
+            const TIERS = [
+              { tier: "Atoms", accent: "var(--md-sys-color-neonindigo-light)", note: "Single-purpose primitives with no layout of their own" },
+              { tier: "Molecules", accent: "var(--md-sys-color-brand-coral)", note: "Small compositions of atoms that do one job" },
+              { tier: "Organisms", accent: "var(--md-sys-color-brand-teal-light)", note: "Feature-level blocks built from molecules" },
+            ] as const;
+            const eyebrow = "font-mono text-[11px] uppercase tracking-[0.18em]";
+            const hairline = "1px solid var(--md-sys-color-alpha-white-10)";
+            const openComponent = (id: string) => {
+              setActiveComponentId(id);
+              requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }));
+            };
+            return <div id="component-catalog" className="mb-8">
+              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                <div>
+                  <p className={eyebrow} style={{ color: "var(--md-sys-color-neonindigo-light)" }}>Halosight · Design system</p>
+                  <h1 className="mt-2 text-3xl font-bold" style={{ color: "var(--md-sys-color-text-primary)" }}>Component library</h1>
+                  <p className="mt-1 text-sm" style={{ color: "var(--md-sys-color-text-muted)" }}>Open any component for its live variants and Flutter handoff notes.</p>
+                </div>
+                <SearchField value={catalogQuery} onChange={setCatalogQuery} placeholder="Search components" size="sm" className="w-full lg:w-72" />
+              </div>
+
+              <div className="mt-6 flex flex-col gap-3" style={{ paddingTop: "var(--spacing-4)", paddingBottom: "var(--spacing-4)", borderTop: hairline, borderBottom: hairline }}>
+                <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+                  <span className={`${eyebrow} shrink-0`} style={{ color: "var(--md-sys-color-text-muted)", width: 40 }}>Tier</span>
+                  <div className="w-full lg:w-[440px]">
+                    <Tabs variant="segmented" tabs={tierTabs} value={catalogTier === "Templates" ? "All" : catalogTier} onChange={(id) => setCatalogTier(id as AtomicTier)} />
                   </div>
-                </section>;
-              })}
-            </div>
-            {catalogTier !== "Templates" && !COMPONENT_SECTIONS.some((item) => (catalogTier === "All" || TIER_BY_SECTION[item.id] === catalogTier) && (catalogArea === "All areas" || (AREA_BY_SECTION[item.id] ?? "Core UI") === catalogArea) && `${item.label} ${item.id} ${AREA_BY_SECTION[item.id] ?? "Core UI"}`.toLowerCase().includes(catalogQuery.trim().toLowerCase())) && <p className="mt-4 text-sm" style={{ color: "var(--md-sys-color-text-muted)" }}>No components match those filters.</p>}
-            {catalogTier === "Templates" && <p className="mt-4 text-sm" style={{ color: "var(--md-sys-color-text-muted)" }}>There are no screen-level templates in the current library yet. This tier is reserved for full page compositions.</p>}
-          </div>}
+                </div>
+                <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+                  <span className={`${eyebrow} shrink-0`} style={{ color: "var(--md-sys-color-text-muted)", width: 40 }}>Area</span>
+                  <div className="flex items-center gap-1 flex-wrap" role="group" aria-label="Filter components by product area">
+                    {areas.map((area) => {
+                      const on = catalogArea === area;
+                      return <button key={area} type="button" aria-pressed={on} onClick={() => setCatalogArea(area)} className="px-2.5 py-1 text-xs transition-colors hover:text-[var(--md-sys-color-text-primary)]" style={{ borderRadius: "var(--radius-full)", background: on ? "var(--md-sys-color-dark-tertiary)" : "transparent", color: on ? "var(--md-sys-color-text-primary)" : "var(--md-sys-color-text-muted)", fontWeight: on ? 600 : 500 }}>{area}</button>;
+                    })}
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-8 space-y-10">
+                {TIERS.filter(({ tier }) => catalogTier === "All" || catalogTier === tier).map(({ tier, accent, note }) => {
+                  const items = shown.filter((item) => TIER_BY_SECTION[item.id] === tier).sort((a, b) => a.label.localeCompare(b.label));
+                  if (!items.length) return null;
+                  return <section key={tier} aria-label={tier}>
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 pb-3" style={{ borderBottom: hairline }}>
+                      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                        <h2 className={`${eyebrow} font-semibold`} style={{ color: accent }}>{tier}</h2>
+                        <span className="text-sm" style={{ color: "var(--md-sys-color-text-muted)" }}>{note}</span>
+                      </div>
+                      <span className={eyebrow} style={{ color: accent }}>{String(items.length).padStart(2, "0")}</span>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-6">
+                      {items.map((item, index) => (
+                        <button key={item.id} type="button" onClick={() => openComponent(item.id)} className="group flex items-center gap-4 py-3 pr-1 text-left" style={{ borderBottom: hairline }}>
+                          <span className="font-mono text-xs tabular-nums w-5 shrink-0 transition-colors text-[var(--md-sys-color-text-muted)] group-hover:text-[var(--catalog-accent)]" style={{ ["--catalog-accent" as string]: accent }}>{String(index + 1).padStart(2, "0")}</span>
+                          <span className="flex-1 min-w-0 truncate text-[15px] font-semibold transition-colors text-[var(--md-sys-color-text-secondary)] group-hover:text-[var(--md-sys-color-text-primary)]">{item.label}</span>
+                          <span className="font-mono text-[10px] uppercase tracking-[0.06em] shrink-0" style={{ color: "var(--md-sys-color-text-muted)" }}>{areaOf(item.id)}</span>
+                          <Icon name="arrow_forward" size={14} className="shrink-0 -ml-1 opacity-0 transition-all group-hover:opacity-100 group-hover:ml-0" style={{ color: accent }} />
+                        </button>
+                      ))}
+                    </div>
+                  </section>;
+                })}
+              </div>
+              {!shown.length && <p className="mt-6 text-sm" style={{ color: "var(--md-sys-color-text-muted)" }}>No components match those filters.</p>}
+            </div>;
+          })()}
           <CatalogContextBridge query={catalogQuery} tier={catalogTier} activeId={activeComponentId}>
           {/* ── Buttons ───────────────────────────────────────────────── */}
           <CatalogSection id="buttons" title="Buttons">
@@ -1747,7 +1790,7 @@ export default function DesignSystemPage() {
             id="insight-card"
             name="Insight Card"
             kind="Feature"
-            description="The AI blocks on an account's Overview tab: “Last time” and “Ideas for next time”. Prose or a bullet list, a hairline, then the feedback icons."
+            description="The AI blocks on an account's Overview tab: “Last time” and “Coaching points”. Prose or a list of coaching points, a hairline, then the feedback icons."
             source="components/accounts/InsightCard.tsx"
             flutter="account_insight_card.dart"
             anatomy="eyebrow · visited meta (prose only) · body (or loader) · hairline · [sources] · [read aloud · ask AI] · copy · thumbs-down"
@@ -1779,17 +1822,18 @@ export default function DesignSystemPage() {
                 </div>
               </VariantCard>
               <VariantCard
-                name="Bullets"
-                prop="body: string[]"
-                description="“Ideas for next time”: one teal-dotted line per idea. Wraps under the text, not the dot."
+                name="Coaching points"
+                prop="body: CoachingPoint[]"
+                description="“Coaching points”: one CoachingPoint row per point, three as a rule and five at most. Each row is an icon tile, a bold action and a one-line reason."
+                notes={["Rows 12 apart, 12 below the eyebrow", "Copy puts each title on its own line with its reason in brackets"]}
               >
                 <div style={{ padding: 16 }}>
                   <InsightCard
-                    eyebrow="Ideas for Next Time"
+                    eyebrow="Coaching Points"
                     body={[
-                      "Present implementation timeline to address concerns",
-                      "Offer a phased rollout option",
-                      "Introduce Sandra to our customer success lead",
+                      { kind: "concern", title: "Give Dana the sync fix date", detail: "Renewal is Nov 30 · She asked last visit" },
+                      { kind: "growth", title: "Have the tier comparison open", detail: "Finance wants it before reviewing 300 seats" },
+                      { kind: "people", title: "Congratulate Dana on the safety push", detail: "Her team wrapped it last month" },
                     ]}
                     showSources={insightExtras}
                     showAiActions={insightExtras}
@@ -1806,7 +1850,48 @@ export default function DesignSystemPage() {
               </VariantCard>
             </AreaGroup>
 
-            <AreaGroup title="Sub-components" count={1}>
+            <AreaGroup title="Sub-components" count={3}>
+              <SubComponentCard
+                name="CoachingPoint"
+                source="components/accounts/CoachingPoint.tsx"
+                usedBy={["InsightCard"]}
+                description="One coaching point on the Overview card: a tinted icon tile, then a bold action over a one-line reason. The kind sets the icon and its color. Tapping a row opens the coaching drawer at that point."
+                notes={[
+                  "Tile: 32×32, radius-sm, 18% tint of the kind's color, 18px icon",
+                  "Title 17 bold text-primary · Reason 15 text-muted · 2px apart",
+                  "Text wraps under itself, never under the tile",
+                  "Concerns = a problem putting the account at risk · Growth = an expansion opening · People = a relationship moment · Orders & service = an order, delivery or service question · Promises = something the rep said they would do",
+                ]}
+              >
+                <StateSample caption="concern"><div style={{ width: 340 }}><CoachingPoint kind="concern" title="Give Dana the sync fix date" detail="Renewal is Nov 30 · She asked last visit" /></div></StateSample>
+                <StateSample caption="growth"><div style={{ width: 340 }}><CoachingPoint kind="growth" title="Have the tier comparison open" detail="Finance wants it before reviewing 300 seats" /></div></StateSample>
+                <StateSample caption="people"><div style={{ width: 340 }}><CoachingPoint kind="people" title="Congratulate Dana on the safety push" detail="Her team wrapped it last month" /></div></StateSample>
+                <StateSample caption="orders"><div style={{ width: 340 }}><CoachingPoint kind="orders" title="Confirm ERP fields can be surfaced" detail="Depends on the Q4 ERP migration" /></div></StateSample>
+                <StateSample caption="promise"><div style={{ width: 340 }}><CoachingPoint kind="promise" title="Send the sync status update" detail="You said you would after the last call" /></div></StateSample>
+              </SubComponentCard>
+              <SubComponentCard
+                name="CoachingPointDetail"
+                source="components/accounts/CoachingPointDetail.tsx · components/accounts/CoachingDrawer.tsx"
+                usedBy={["CoachingDrawer"]}
+                description="One coaching point in the coaching drawer: kind label and title beside the tile, the full explanation, then the records behind it. Tap Related to list them; each action item or activity row opens that record."
+                notes={[
+                  "Tile 36×36, 20 icon · Kind label 14 bold in the kind's color · Title 19 bold",
+                  "Body 16/1.5 text-secondary, full width under the header",
+                  "Related bubbles 28, overlap 8, 2px dark-primary ring · Overdue meta in coral",
+                  "Ask AI opens account chat · Thumbs up and down are exclusive",
+                  "CoachingDrawer stacks one per point with hairlines and opens scrolled to the row that was tapped",
+                ]}
+              >
+                <StateSample caption="related closed, tap Related to open"><div style={{ width: 360 }}><CoachingPointDetail
+                  point={{ kind: "concern", title: "Give Dana the sync fix date", body: "Lead notes still aren't syncing to the right Salesforce records, and Dana reconciles by hand before every pipeline review. She asked for a fix date before the QBR. A firm date protects the renewal; a vague answer puts it at risk." }}
+                  related={[
+                    { key: "risk", icon: <Icon name="flag" size={16} style={{ color: "var(--md-sys-color-brand-coral-light)" }} />, label: "Renewal at risk over sync defect", meta: "$180K" },
+                    { key: "item", icon: <Icon name="task_alt" size={16} style={{ color: "var(--md-sys-color-text-muted)" }} />, label: "Send the sync status update", meta: "Overdue", metaTone: "alert", onPress: () => {} },
+                    { key: "contact", icon: <span style={{ fontSize: 12, fontWeight: 700, color: "var(--md-sys-color-text-secondary)" }}>DR</span>, label: "Dana Ruiz", meta: "VP Operations" },
+                    { key: "activity", icon: <Icon name="event" size={16} style={{ color: "var(--md-sys-color-brand-teal-light)" }} />, label: "QBR planning call", meta: "Aug 29", onPress: () => {} },
+                  ]}
+                /></div></StateSample>
+              </SubComponentCard>
               <SubComponentCard
                 name="InsightCardLoader"
                 source="components/accounts/InsightCardLoader.tsx"
@@ -1824,6 +1909,127 @@ export default function DesignSystemPage() {
               </SubComponentCard>
             </AreaGroup>
           </ComponentArea>
+
+          {/* ── Grow / Protect (component area) ─────────────────────────── */}
+          {(() => {
+            const sampleOpps = sortOpportunities(getAccountOpportunities("jacks-tire-elko"));
+            const sampleRisks = sortRisks(getAccountRisks("jacks-tire-elko"));
+            const sampleDetail = mockAccountDetails["jacks-tire-elko"];
+            const activities = sampleDetail?.recentActivity ?? [];
+            const items = sampleDetail?.actionItems ?? [];
+            const evidenceFor = (r: { evidence: { activityId: string; quote: string; speaker: string }[] }) =>
+              r.evidence.flatMap((e) => { const activity = activities.find((a) => a.id === e.activityId); return activity ? [{ activity, quote: e.quote, speaker: e.speaker }] : []; });
+            const itemsFor = (r: { actionItemIds: string[] }) => items.filter((a) => r.actionItemIds.includes(a.id));
+            const noop = () => {};
+            return (
+              <ComponentArea
+                id="grow-protect"
+                name="Grow / Protect"
+                kind="Feature"
+                description="The account's opportunities (Grow) and risks (Protect). Two summary cards sit under Coaching Points on Overview and above Action Items on an interaction (filtered to the records that visit backs up). Each card opens a list drawer, and each record opens its own drawer with Previous / Next."
+                source="components/accounts/GrowProtectCards.tsx · RecordSummaryCard.tsx · RecordDrawer.tsx · RecordDetail.tsx · RecordActivity.tsx · RecordGauge.tsx"
+                flutter="grow_protect_cards.dart · record_drawer.dart · opportunity_detail.dart · risk_detail.dart"
+                anatomy="card: eyebrow · gauge + headline · count · page dots → list drawer: eyebrow · gauge · rows · add → record drawer: back · title · value · description · stage or severity/urgency · ACTIVITY · ACTION ITEMS · [resolve] · pager"
+              >
+                <AreaGroup title="Variants" count={2}>
+                  <VariantCard
+                    name="Summary cards"
+                    prop={'kind: "grow" | "protect"'}
+                    status="default"
+                    description="Page 1 is the gauge summary; swipe (or tap a dot) for one page per record, up to three. Tap the summary for the list, tap a record page for that record."
+                    notes={[
+                      "Grow gauge: one segment per opportunity sized by amount, teal-light fading by rank",
+                      "Protect gauge: one equal segment per risk in its severity color; headline = highest severity",
+                      "Card 172 tall, dark-primary, alpha-white-10 stroke, radius-md",
+                    ]}
+                  >
+                    <div style={{ padding: 16, width: 380, display: "flex", gap: 12 }}>
+                      <RecordSummaryCard kind="grow" records={sampleOpps} onOpenList={noop} onOpenItem={noop} />
+                      <RecordSummaryCard kind="protect" records={sampleRisks} onOpenList={noop} onOpenItem={noop} />
+                    </div>
+                  </VariantCard>
+                  <VariantCard
+                    name="Empty"
+                    prop="records: []"
+                    status="default"
+                    description="One side can be empty while the other has records. When both are empty the pair is not shown."
+                    notes={["Grow headline “$0”, Protect “None”, count “No opportunities / No risks”, a plain dark-tertiary track"]}
+                  >
+                    <div style={{ padding: 16, width: 380, display: "flex", gap: 12 }}>
+                      <RecordSummaryCard kind="grow" records={[]} onOpenList={noop} onOpenItem={noop} />
+                      <RecordSummaryCard kind="protect" records={[]} onOpenList={noop} onOpenItem={noop} />
+                    </div>
+                  </VariantCard>
+                </AreaGroup>
+
+                <AreaGroup title="Sub-components" count={5}>
+                  <SubComponentCard
+                    name="RecordGauge"
+                    source="components/accounts/RecordGauge.tsx"
+                    usedBy={["RecordSummaryCard", "RecordDrawer"]}
+                    description="A 180° arc split into segments, with the headline stacked in the open middle."
+                    notes={["Stroke 13.5% of width, butt caps, 2.5° gaps", "Card 124 wide, drawer 220", "Headline shrinks past five characters (“Medium”, “+$140K”)"]}
+                  >
+                    <StateSample caption="severities"><RecordGauge width={160} segments={(["high", "medium", "low"] as const).map((s) => ({ weight: 1, color: SEVERITY_FILL[s] }))} /></StateSample>
+                    <StateSample caption="empty"><RecordGauge width={160} segments={[]} /></StateSample>
+                  </SubComponentCard>
+                  <SubComponentCard
+                    name="RecordListRow"
+                    source="components/accounts/RecordDrawer.tsx"
+                    usedBy={["RecordDrawer"]}
+                    description="One record in the list drawer: title over a clock line, the value on the right, then a chevron."
+                    notes={["1px alpha-white-10 stroke, radius-lg, 20 padding", "Title 18 bold · meta 14 text-muted · value 17 bold"]}
+                  >
+                    <StateSample caption="opportunity"><div style={{ width: 360 }}><RecordListRow title="Switch all tire supply to us" meta="Closes in 13 days" value="+$60K" valueColor="var(--md-sys-color-brand-teal-light)" onPress={noop} /></div></StateSample>
+                    <StateSample caption="risk"><div style={{ width: 360 }}><RecordListRow title="Incumbent offering to match price" meta="Identified Nov 14" value="Medium" valueColor="var(--md-sys-color-warning-light)" onPress={noop} /></div></StateSample>
+                  </SubComponentCard>
+                  <SubComponentCard
+                    name="OpportunityDetail"
+                    source="components/accounts/RecordDetail.tsx · RecordActivity.tsx"
+                    usedBy={["RecordDrawer"]}
+                    description="One opportunity: amount and close date, the story, the stage (tap “Stage n of 6” to change it), the activity timeline and linked action items."
+                    notes={[
+                      "Timeline: tap a dot for that visit's quote, tap the card for every quote",
+                      "Selected card: tone stroke 55%, 6% tint, 3px halo · quote bar green for Grow",
+                      "Edit pencil is stubbed in this pass",
+                    ]}
+                  >
+                    {sampleOpps[0] && (
+                      <StateSample caption="interactive"><div style={{ width: 370, padding: 20, background: "var(--md-sys-color-dark-primary)", borderRadius: "var(--radius-xl)" }}>
+                        <OpportunityDetail opportunity={sampleOpps[0]} onChange={noop} accountId="jacks-tire-elko" evidence={evidenceFor(sampleOpps[0])} actionItems={itemsFor(sampleOpps[0])} onStub={noop} />
+                      </div></StateSample>
+                    )}
+                  </SubComponentCard>
+                  <SubComponentCard
+                    name="RiskDetail"
+                    source="components/accounts/RecordDetail.tsx · RecordActivity.tsx"
+                    usedBy={["RecordDrawer"]}
+                    description="One risk: dollars at risk (or “Add $ at risk”), the story, severity and urgency pickers, days open, linked action items, then Mark resolved or This isn't a risk."
+                    notes={[
+                      "Severity / urgency colors: coral-light, warning-light, text-secondary",
+                      "Resolving returns to the list and shows an Undo toast",
+                      "Quote bar coral for Protect · timeline ends at Today, no flag",
+                    ]}
+                  >
+                    {sampleRisks[0] && (
+                      <StateSample caption="interactive"><div style={{ width: 370, padding: 20, background: "var(--md-sys-color-dark-primary)", borderRadius: "var(--radius-xl)" }}>
+                        <RiskDetail risk={sampleRisks[0]} onChange={noop} onResolve={noop} onDismiss={noop} accountId="jacks-tire-elko" evidence={evidenceFor(sampleRisks[0])} actionItems={itemsFor(sampleRisks[0])} onStub={noop} />
+                      </div></StateSample>
+                    )}
+                  </SubComponentCard>
+                  <SubComponentCard
+                    name="RecordDrawer"
+                    source="components/accounts/RecordDrawer.tsx · GrowProtectCards.tsx"
+                    usedBy={["GrowProtectCards"]}
+                    description="The one sheet for both views: list (gauge + rows) and record (detail + pinned Previous / n of N / Next). “‹ All opportunities” goes back to the list. Open it from an account page to try it; it needs the phone overlay."
+                    notes={["Keeps the order it opened with, so edits that re-sort the cards don't move records inside it", "Action item rows open the action item drawer on top", "Activity rows close it and open the interaction"]}
+                  >
+                    <StateSample caption="see /relationships/jacks-tire-elko"><span style={{ fontSize: 14, color: "var(--md-sys-color-text-muted)" }}>Lives on the account page</span></StateSample>
+                  </SubComponentCard>
+                </AreaGroup>
+              </ComponentArea>
+            );
+          })()}
 
           {/* ── Alert Dialog (component area) ───────────────────────────── */}
           <ComponentArea

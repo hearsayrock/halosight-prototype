@@ -3,7 +3,7 @@
 /**
  * FLUTTER HANDOFF: Drawer (+ DrawerBackdrop, DrawerPanel, DrawerHandle, DrawerHeader)
  * Widget: showModalBottomSheet (StatefulWidget content inside a DraggableScrollableSheet / Container)
- * Props: open, onClose (backdrop tap), onExitComplete, maxHeight ("88%"), keyboardAware, children
+ * Props: open, onClose (backdrop tap), onExitComplete, maxHeight ("88%"), keyboardAware, flexColumn (pinned footer), children
  * State: none — the caller owns open/closed
  * Data: none
  * Flutter equivalent: halosight_drawer.dart (a themed wrapper around showModalBottomSheet)
@@ -141,7 +141,7 @@ export function DrawerHeader({
 }
 
 export default function Drawer({
-  open, onClose, onExitComplete, children, maxHeight, keyboardAware, zIndex,
+  open, onClose, onExitComplete, children, maxHeight, keyboardAware, zIndex, flexColumn,
 }: {
   open: boolean;
   /** Called when the scrim is tapped. The caller flips `open`. */
@@ -151,6 +151,8 @@ export default function Drawer({
   maxHeight?: string;
   keyboardAware?: boolean;
   zIndex?: number;
+  /** Panel is a flex column, so the caller can pin a footer under its own scrolling area. */
+  flexColumn?: boolean;
 }) {
   const overlayRoot = useOverlayRoot();
   if (!overlayRoot) return null;
@@ -160,7 +162,7 @@ export default function Drawer({
       {open && (
         <div className="absolute inset-0" style={{ pointerEvents: "auto", zIndex }}>
           <DrawerBackdrop onClick={onClose} />
-          <DrawerPanel maxHeight={maxHeight} keyboardAware={keyboardAware}>{children}</DrawerPanel>
+          <DrawerPanel maxHeight={maxHeight} keyboardAware={keyboardAware} flexColumn={flexColumn}>{children}</DrawerPanel>
         </div>
       )}
     </AnimatePresence>,

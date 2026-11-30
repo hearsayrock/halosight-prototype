@@ -710,13 +710,152 @@ drawer.open(accountId, item.id, () => handleComplete(item.id));` },
     changelog: ["2026-11-11: split from ActivityCard into a dedicated feed row."],
   },
 
+  // ── CoachingPoint ───────────────────────────────────────────────────────────
+  {
+    name: "CoachingPoint",
+    category: "feature",
+    type: "interactive",
+    description:
+      "One AI coaching point on the account Overview, used as a row inside InsightCard (“Coaching Points”). A 32×32 tinted kind tile, then a bold imperative title over a one-line reason. " +
+      "Tapping a row opens CoachingDrawer at that point. The kind sets the icon and color (COACHING_KINDS, shared with the drawer): concern (flag, coral) “Concerns”, growth (briefcase, teal) “Growth”, " +
+      "people (heart, pink) “People”, orders (truck, indigo) “Orders & service”, promise (send, neutral) “Promises”.",
+    file: "app/components/accounts/CoachingPoint.tsx",
+    designSystemSection: "#insight-card",
+    flutterEquivalent: "CoachingPointRow — lib/view/_widget/account/coaching_point_row.dart (CoachingKind enum + CoachingKindTile in coaching_kind.dart)",
+    tokens: {
+      required: [
+        { token: "color.brand.coral",       role: "concern tile tint (18%)" },
+        { token: "color.brand.coral.light", role: "concern icon and label" },
+        { token: "color.brand.teal",        role: "growth tile tint (18%)" },
+        { token: "color.brand.teal.light",  role: "growth icon and label" },
+        { token: "color.brand.pink",        role: "people icon, label and tile tint (18%)" },
+        { token: "color.neonindigo.base",   role: "orders tile tint (18%)" },
+        { token: "color.neonindigo.light",  role: "orders icon and label" },
+        { token: "color.dark.tertiary",     role: "promise tile" },
+        { token: "color.text.secondary",    role: "promise icon and label" },
+        { token: "color.text.primary",      role: "title" },
+        { token: "color.text.muted",        role: "reason line" },
+        { token: "radius.sm",               role: "tile corners" },
+      ],
+      forbidden: ["New tint colors: each tile is an 18% mix of its kind's token"],
+    },
+    props: [
+      { name: "kind", type: '"concern" | "growth" | "people" | "orders" | "promise"', required: true, description: "Picks the icon, color and label." },
+      { name: "title", type: "string", required: true, description: "Imperative action, one line (about 35 characters at most). 17 bold." },
+      { name: "detail", type: "string", required: false, description: "Why it matters, one short line. 15 regular, text.muted." },
+      { name: "onPress", type: "() => void", required: false, description: "Makes the row a button (InsightCard passes it to open the drawer)." },
+    ],
+    usage: {
+      patterns: [{ name: "inside InsightCard", when: "Account Overview tab", code: `<InsightCard eyebrow="Coaching Points" body={detail.coachingPoints} onOpenPoint={openCoachingDrawerAt} />` }],
+      antiPatterns: [{ scenario: "Putting long sentences in the title", why: "The row is meant to scan in a glance before walking in", instead: "Short action in title, the reason in detail, the full story in body (drawer)" }],
+    },
+    aiHints: {
+      priority: "medium",
+      useWhen: ["Listing what a rep should do or say on the next visit"],
+      neverUseFor: ["Action items with due dates — use ActionItemList"],
+      alwaysRemember: ["Text wraps under itself, never under the tile", "Three points is the target, five the maximum"],
+    },
+    changelog: [
+      "2026-11-18: five kinds (concern, growth, people, orders, promise) replace follow-through / prep / rapport; rows open the coaching drawer.",
+      "2026-11-18: new, replacing InsightCard's teal-dot bullets.",
+    ],
+  },
+
+  // ── CoachingPointDetail ─────────────────────────────────────────────────────
+  {
+    name: "CoachingPointDetail",
+    category: "feature",
+    type: "interactive",
+    description:
+      "One coaching point in the coaching drawer. Header: 36×36 kind tile beside the kind label (14 bold, kind color) and title (19 bold). Body: the full explanation, 16/1.5 text.secondary, full width. " +
+      "Footer: overlapping related bubbles + “Related” expander on the left; ask-AI sparkle, thumbs up, thumbs down on the right. Open, Related lists each record (risk, action item, contact, activity) with its meta and, when it goes somewhere, a chevron.",
+    file: "app/components/accounts/CoachingPointDetail.tsx",
+    designSystemSection: "#insight-card",
+    flutterEquivalent: "CoachingPointDetail — lib/view/_widget/account/coaching_point_detail.dart",
+    tokens: {
+      required: [
+        { token: "color.text.primary",      role: "title, related labels" },
+        { token: "color.text.secondary",    role: "body, contact initials" },
+        { token: "color.text.muted",        role: "Related label, chevrons, meta, feedback icons" },
+        { token: "color.dark.tertiary",     role: "related bubbles" },
+        { token: "color.dark.primary",      role: "bubble ring (matches the drawer)" },
+        { token: "color.neonindigo.base",   role: "ask-AI sparkle, thumbs-up active" },
+        { token: "color.brand.coral",       role: "thumbs-down active" },
+        { token: "color.brand.coral.light", role: "Overdue meta, risk icon" },
+        { token: "color.brand.teal.light",  role: "activity icons" },
+        { token: "radius.full",             role: "bubbles, icon buttons" },
+      ],
+      forbidden: [],
+    },
+    props: [
+      { name: "point", type: "CoachingPoint", required: true, description: "kind, title and body are shown here; detail is the card's." },
+      { name: "related", type: "CoachingRelatedEntry[]", required: true, description: "Resolved rows: icon, label, meta, metaTone, onPress. CoachingDrawer builds them from the point's related ids." },
+      { name: "onAskAi", type: "() => void", required: false, description: "Sparkle tap; the account page opens account chat." },
+    ],
+    usage: {
+      patterns: [{ name: "inside CoachingDrawer", when: "Always; the drawer resolves related records", code: `<CoachingPointDetail point={point} related={resolved} onAskAi={askAi} />` }],
+      antiPatterns: [{ scenario: "Showing related rows with a chevron that goes nowhere", why: "A dead tap breaks trust", instead: "Leave onPress unset; the chevron disappears" }],
+    },
+    aiHints: {
+      priority: "medium",
+      useWhen: ["Explaining an AI coaching point and showing where it came from"],
+      neverUseFor: ["The Overview card rows — use CoachingPoint"],
+      alwaysRemember: ["Related is the provenance: every point should cite the records it's based on"],
+    },
+    changelog: ["2026-11-18: new, with CoachingDrawer."],
+  },
+
+  // ── CoachingDrawer ──────────────────────────────────────────────────────────
+  {
+    name: "CoachingDrawer",
+    category: "feature",
+    type: "interactive",
+    description:
+      "The bottom drawer that opens when a Coaching Points row is tapped. A “COACHING POINTS” eyebrow, then one CoachingPointDetail per point, separated by hairlines, opened scrolled to the tapped point. " +
+      "It resolves each point's related ids against the account's action items and activity: action items open the action item drawer, activities open the activity page, risks and contacts have no destination yet.",
+    file: "app/components/accounts/CoachingDrawer.tsx",
+    designSystemSection: "#insight-card",
+    flutterEquivalent: "CoachingDrawer — lib/view/_widget/account/coaching_drawer.dart (showModalBottomSheet via halosight_drawer.dart)",
+    tokens: {
+      required: [
+        { token: "color.alpha.white-10", role: "hairlines between points" },
+        { token: "color.text.disabled",  role: "eyebrow (matches the card)" },
+        { token: "spacing.5",            role: "side padding" },
+        { token: "spacing.6",            role: "space above and below each point" },
+      ],
+      forbidden: ["A hand-built sheet — use Drawer"],
+    },
+    props: [
+      { name: "open", type: "boolean", required: true, description: "Caller owns it." },
+      { name: "onClose", type: "() => void", required: true, description: "Scrim tap." },
+      { name: "points", type: "CoachingPoint[]", required: true, description: "AccountDetail.coachingPoints." },
+      { name: "actionItems", type: "ActionItem[]", required: true, description: "The account's items, to resolve related action-item ids." },
+      { name: "activities", type: "ActivityItem[]", required: true, description: "The account's activity, to resolve related activity ids." },
+      { name: "focusIndex", type: "number", required: false, default: "0", description: "Point to open scrolled to." },
+      { name: "onOpenActionItem", type: "(id: string) => void", required: false, description: "Related action item tap." },
+      { name: "onOpenActivity", type: "(id: string) => void", required: false, description: "Related activity tap." },
+      { name: "onAskAi", type: "(point: CoachingPoint) => void", required: false, description: "Sparkle tap." },
+    ],
+    usage: {
+      patterns: [{ name: "account page", when: "Overview tab, from the Coaching Points card", code: `<CoachingDrawer open={open} onClose={close} points={detail.coachingPoints} actionItems={items} activities={detail.recentActivity} focusIndex={tapped} />` }],
+      antiPatterns: [],
+    },
+    aiHints: {
+      priority: "medium",
+      useWhen: ["Showing the full reasoning and sources behind coaching points"],
+      neverUseFor: ["Editing coaching points; they're AI output with feedback, not a form"],
+      alwaysRemember: ["Ids that don't resolve are dropped, not drawn empty"],
+    },
+    changelog: ["2026-11-18: new."],
+  },
+
   // ── InsightCard ─────────────────────────────────────────────────────────────
   {
     name: "InsightCard",
     category: "feature",
     type: "interactive",
     description:
-      "The AI blocks on an account's Overview tab (“Last time”, “Ideas for next time”). Body is a prose paragraph (string) or a teal-dot bullet list (string[]). " +
+      "The AI blocks on an account's Overview tab (“Last time”, “Coaching points”). Body is a prose paragraph (string) or a list of CoachingPoint rows (CoachingPoint[], five at most). " +
       "A hairline separates the body from the footer. Footer always has copy and a thumbs-down toggle; `showSources` adds the sources badges and `showAiActions` adds read-aloud and ask-AI. Both are off for the first handoff.",
     file: "app/components/accounts/InsightCard.tsx",
     designSystemSection: "#insight-card",
@@ -728,7 +867,7 @@ drawer.open(accountId, item.id, () => handleComplete(item.id));` },
         { token: "color.text.secondary",  role: "body" },
         { token: "color.text.disabled",   role: "eyebrow, visited meta, footer icons" },
         { token: "color.neonindigo.base", role: "“Visited” day count within a week" },
-        { token: "color.brand.teal",      role: "bullet dots, source icons" },
+        { token: "color.brand.teal",      role: "source icons" },
         { token: "color.brand.coral",     role: "thumbs-down active" },
         { token: "radius.md",             role: "card corners" },
       ],
@@ -736,7 +875,7 @@ drawer.open(accountId, item.id, () => handleComplete(item.id));` },
     },
     props: [
       { name: "eyebrow", type: "string", required: true, description: "Uppercase label." },
-      { name: "body", type: "string | string[]", required: true, description: "Prose or bullets." },
+      { name: "body", type: "string | CoachingPoint[]", required: true, description: "Prose, or coaching points rendered as CoachingPoint rows (max five)." },
       { name: "visitedDaysAgo", type: "number", required: false, description: "Shows “Visited N days ago” in the header." },
       { name: "showSources", type: "boolean", required: false, default: "false", description: "Sources badges and expander." },
       { name: "showAiActions", type: "boolean", required: false, default: "false", description: "Read-aloud and ask-AI icons." },
@@ -746,7 +885,7 @@ drawer.open(accountId, item.id, () => handleComplete(item.id));` },
     usage: {
       patterns: [{ name: "overview blocks", when: "Account Overview tab", code: `
 <InsightCard eyebrow="Last Time" visitedDaysAgo={16} body={summary} />
-<InsightCard eyebrow="Ideas for Next Time" body={ideas} />` }],
+<InsightCard eyebrow="Coaching Points" body={detail.coachingPoints} onOpenPoint={openCoachingDrawerAt} />` }],
       antiPatterns: [{ scenario: "Re-building the AI block inline", why: "Footer and feedback behavior would drift", instead: "Use <InsightCard>" }],
     },
     aiHints: {
@@ -755,7 +894,9 @@ drawer.open(accountId, item.id, () => handleComplete(item.id));` },
       neverUseFor: ["Reviewable extracted objects (commitments, risks) — those need accept/edit/reject"],
       alwaysRemember: ["Sources and AI actions default off; the design-system page has a toggle to preview them"],
     },
-    changelog: ["2026-10-28: added `loading` with the InsightCardLoader sub-component (sparkle + cycling status lines, read from a screen recording).",
+    changelog: ["2026-11-18: added onOpenPoint (rows open CoachingDrawer).",
+      "2026-11-18: the bullet list became Coaching Points: body takes CoachingPoint[] and renders CoachingPoint rows instead of teal dots.",
+      "2026-10-28: added `loading` with the InsightCardLoader sub-component (sparkle + cycling status lines, read from a screen recording).",
       "2026-10-28: added showSources / showAiActions (default off) so the first handoff matches the app's slimmer footer; radius moved to a token; added to the design-system page."],
   },
 
@@ -2338,6 +2479,140 @@ open(account.name);` }],
       alwaysRemember: ["Real builds feed `level` from the microphone", "Modelled on the general shape of Claude's voice haze, not a copy"],
     },
     changelog: ["2026-11-02: new. Replaces the dock's drifting blobs: listening follows the voice, thinking flows along the bottom, speaking sits low."],
+  },
+
+  // ── GrowProtectCards ─────────────────────────────────────────────────────────
+  {
+    name: "GrowProtectCards",
+    category: "feature",
+    type: "interactive",
+    description:
+      "The account's opportunities (Grow) and risks (Protect) as two equal summary cards plus the drawer they open. On Overview it sits under Coaching Points; on an interaction it sits above Action Items and only shows records that visit backs up. " +
+      "Holds the records as local state (stage, severity and urgency edits, resolved risks with Undo) so the cards and gauges update live. Renders nothing when there are no records.",
+    file: "app/components/accounts/GrowProtectCards.tsx",
+    designSystemSection: "#grow-protect",
+    flutterEquivalent: "GrowProtectCards + AccountRecordsViewModel — lib/view/_widget/account/grow_protect_cards.dart",
+    tokens: { required: [{ token: "spacing.3", role: "gap between the cards" }], forbidden: [] },
+    props: [
+      { name: "accountId", type: "string", required: true, description: "Loads getAccountOpportunities / getAccountRisks." },
+      { name: "activities", type: "ActivityItem[]", required: true, description: "Resolves evidence ids into visits for the timeline." },
+      { name: "actionItems", type: "ActionItem[]", required: true, description: "Resolves linked action item ids." },
+      { name: "activityId", type: "string", required: false, description: "Interaction page: keep only records with evidence from this visit." },
+      { name: "pendingActionItemId / onCompleteActionItem", type: "string | null / (id) => void", required: false, description: "The screen's own completion flow, passed to the action item rows." },
+      { name: "onOpenActivity", type: "(activityId: string) => void", required: false, description: "Evidence rows close the drawer and open the interaction." },
+    ],
+    usage: {
+      patterns: [{ name: "Account Overview", when: "Under Coaching Points", code: `<GrowProtectCards accountId={id} activities={detail.recentActivity} actionItems={actionItems} onOpenActivity={openActivity} />` }],
+      antiPatterns: [{ scenario: "Showing account-wide records on an interaction", why: "The interaction page is about that visit", instead: "Pass activityId" }],
+    },
+    aiHints: {
+      priority: "high",
+      useWhen: ["Showing pipeline or risk for one account"],
+      neverUseFor: ["Capture review of newly extracted risks / opportunities — that's AIReviewOverlay"],
+      alwaysRemember: ["Cards and drawer share one order (opportunities by amount, risks by severity then urgency)", "An open drawer keeps the order it opened with"],
+    },
+    changelog: ["2026-11-18: new."],
+  },
+
+  // ── RecordSummaryCard ────────────────────────────────────────────────────────
+  {
+    name: "RecordSummaryCard",
+    category: "feature",
+    type: "interactive",
+    description:
+      "One Grow or Protect card, 172 tall. Page 1: eyebrow, RecordGauge with the headline inside (Grow total like “+$96K”; Protect top severity like “High” in its color) and the count under it. Pages 2–4: one record each (title, value, clock line). " +
+      "Swipe or tap the dots to move; tap the summary for the list drawer, a record page for that record.",
+    file: "app/components/accounts/RecordSummaryCard.tsx",
+    designSystemSection: "#grow-protect",
+    flutterEquivalent: "RecordSummaryCard — lib/view/_widget/account/record_summary_card.dart (PageView + dots; RecordKind enum)",
+    tokens: {
+      required: [
+        { token: "color.dark.primary", role: "card fill" },
+        { token: "color.alpha.white-10", role: "card stroke" },
+        { token: "color.brand.teal.light", role: "Grow icon, gauge segments (faded by rank), record value" },
+        { token: "color.brand.coral.light", role: "Protect icon, High severity" },
+        { token: "color.warning.light", role: "Medium severity" },
+        { token: "color.text.disabled", role: "Low severity segment, inactive dots" },
+        { token: "color.text.secondary", role: "count line, active dot, Low label" },
+        { token: "color.text.muted", role: "eyebrow label, clock line" },
+        { token: "radius.md", role: "card corners" },
+      ],
+      forbidden: ["New gauge colors: severity and kind colors only"],
+    },
+    props: [
+      { name: "kind", type: '"grow" | "protect"', required: true, description: "Opportunities or risks." },
+      { name: "records", type: "AccountOpportunity[] | AccountRisk[]", required: true, description: "Already sorted; the first three get pages." },
+      { name: "onOpenList", type: "() => void", required: true, description: "Summary page tapped." },
+      { name: "onOpenItem", type: "(index: number) => void", required: true, description: "Record page tapped; index into records." },
+    ],
+    usage: { patterns: [{ name: "via GrowProtectCards", when: "Always", code: `<GrowProtectCards accountId={id} ... />` }], antiPatterns: [] },
+    aiHints: { priority: "medium", useWhen: ["Inside GrowProtectCards"], neverUseFor: ["Other metrics — it's built for these two record kinds"], alwaysRemember: ["Headline shrinks past five characters"] },
+    changelog: ["2026-11-18: new."],
+  },
+
+  // ── RecordDrawer ─────────────────────────────────────────────────────────────
+  {
+    name: "RecordDrawer",
+    category: "feature",
+    type: "interactive",
+    description:
+      "One sheet with two views. List: eyebrow + close, a 220 RecordGauge, a RecordListRow per record, “+ Add an opportunity / a risk” (stubbed). Record: “‹ All opportunities / risks” + close, OpportunityDetail or RiskDetail, and a pinned footer “⌃ Previous · n of N · Next ⌄”. " +
+      "OpportunityDetail: amount + close date, description, StageProgress (tap “Stage n of 6” for the stage menu), ACTIVITY (RecordActivity), ACTION ITEMS. RiskDetail: “$ at risk” or “Add $ at risk” (stubbed) + identified date, description, Severity / Urgency selects, ACTIVITY, ACTION ITEMS, “Mark resolved” and “This isn't a risk”. " +
+      "RecordActivity: big day count, a timeline with one dot per visit; tap a dot for that visit's quote, tap the card for every quote (green bar for Grow, coral for Protect). Action item rows open the action item drawer on top; evidence rows open the interaction.",
+    file: "app/components/accounts/RecordDrawer.tsx",
+    designSystemSection: "#grow-protect",
+    flutterEquivalent: "RecordDrawer — lib/view/_widget/account/record_drawer.dart (+ opportunity_detail.dart, risk_detail.dart, record_activity.dart, stage_progress.dart)",
+    tokens: {
+      required: [
+        { token: "color.dark.primary", role: "sheet, footer" },
+        { token: "color.dark.base", role: "timeline and evidence cards" },
+        { token: "color.dark.secondary", role: "severity / urgency selects" },
+        { token: "color.dark.tertiary", role: "future stages, timeline after Today" },
+        { token: "color.neonindigo.base", role: "done stages (55% mix), pager, add" },
+        { token: "color.neonindigo.light", role: "current stage" },
+        { token: "color.brand.teal.light", role: "section labels, timeline, amount" },
+        { token: "color.brand.teal", role: "Mark resolved (Button fill=teal)" },
+        { token: "color.success", role: "Grow quote bar" },
+        { token: "color.brand.coral.light", role: "risk value, High, Protect quote bar" },
+        { token: "color.warning.light", role: "Medium / Soon" },
+        { token: "radius.lg", role: "rows and cards" },
+      ],
+      forbidden: ["Hand-built menus: stage and severity pickers use Menu"],
+    },
+    props: [
+      { name: "kind", type: '"grow" | "protect"', required: true, description: "Which records it shows." },
+      { name: "initialIndex", type: "number | null", required: false, description: "null opens the list; n opens that record." },
+      { name: "onUpdateOpportunity / onUpdateRisk", type: "(id, patch) => void", required: false, description: "Stage, severity and urgency changes." },
+      { name: "onRemoveRisk", type: '(id, "resolved" | "not-a-risk") => void', required: false, description: "Mark resolved / This isn't a risk; returns to the list." },
+    ],
+    usage: { patterns: [{ name: "via GrowProtectCards", when: "Always", code: `<GrowProtectCards accountId={id} ... />` }], antiPatterns: [] },
+    aiHints: {
+      priority: "medium",
+      useWhen: ["Inspecting one opportunity or risk and the visits behind it"],
+      neverUseFor: ["Creating records (not built yet)"],
+      alwaysRemember: ["Every record shows its evidence: quotes from real visits, so the AI-created record is inspectable", "Edit pencil and Add actions are stubbed in this pass"],
+    },
+    changelog: ["2026-11-18: new."],
+  },
+
+  // ── RecordGauge ──────────────────────────────────────────────────────────────
+  {
+    name: "RecordGauge",
+    category: "feature",
+    type: "display",
+    description: "A 180° segmented arc with content stacked in its open middle. Stroke 13.5% of width, butt caps, 2.5° gaps; no segments draws a plain dark.tertiary track.",
+    file: "app/components/accounts/RecordGauge.tsx",
+    designSystemSection: "#grow-protect",
+    flutterEquivalent: "RecordGauge — lib/view/_widget/account/record_gauge.dart (CustomPainter)",
+    tokens: { required: [{ token: "color.dark.tertiary", role: "empty track" }], forbidden: ["Colors not passed in by the caller"] },
+    props: [
+      { name: "segments", type: "{ weight: number; color: string }[]", required: true, description: "Left to right; weight sets each segment's share." },
+      { name: "width", type: "number", required: false, description: "124 on cards, 220 in the drawer." },
+      { name: "children", type: "ReactNode", required: false, description: "Headline (and caption) centered at the bottom." },
+    ],
+    usage: { patterns: [{ name: "Grow card", when: "Opportunity totals", code: `<RecordGauge segments={growSegments(opps)} width={124}>…</RecordGauge>` }], antiPatterns: [] },
+    aiHints: { priority: "low", useWhen: ["Part-to-whole of a handful of records"], neverUseFor: ["Precise numbers or more than ~5 segments"], alwaysRemember: ["Always pair with a text headline"] },
+    changelog: ["2026-11-18: new."],
   },
 
   // ── ChatHistoryMenu ─────────────────────────────────────────────────────────

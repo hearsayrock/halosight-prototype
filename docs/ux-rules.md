@@ -53,6 +53,14 @@ Reps make mistakes. Connections drop. Recordings fail. Every flow must have a gr
 | Timestamps | "Visited 3 days ago", "Visited Today" | Exact dates on list items |
 | Distances | "13.5 mi", "0.75 mi" | "13,520 ft" |
 
+### Text Wrapping: no orphans
+
+Wrapped text never ends with one word alone on its last line ("It can't be / undone."). This is a system rule, not a per-screen fix:
+
+- **Prototype:** `text-wrap: pretty` is set on `html, body` in `app/app/globals.css` and inherits everywhere. Headings use `text-wrap: balance`. Don't override `text-wrap` in a component, and don't hand-insert `<br>` or `&nbsp;` to fix a single string.
+- **Flutter:** `Text` has no equivalent, so every shared text widget runs its string through `noOrphans()` (see `docs/flutter-handoff.md` → Typography Mapping). It applies to dynamic and AI-generated text too, not just static copy.
+- Single-line, truncated text (`maxLines: 1`, ellipsis) is exempt.
+
 ---
 
 ## Interaction States

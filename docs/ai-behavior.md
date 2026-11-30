@@ -43,11 +43,11 @@ Generated before a rep arrives at an account.
 
 **Contents:**
 - Last visit summary (1–2 sentences from prior AI summary)
-- Ideas for this time (3–5 suggested conversation topics based on account history)
+- Coaching points (3 target, 5 max): each a kind (concern / growth / people / orders / promise), a short imperative title, a one-line reason for the card, a 2–4 sentence explanation for the drawer, and the related records (risks, action items, contacts, activities) it's based on
 - Open commitments from prior visits
 - Account health signal
 
-**Simulated as:** Static content in `mockAccountDetails` → `lastVisitSummary` + `ideasForThisTime`
+**Simulated as:** Static content in `mockAccountDetails` → `lastVisitSummary` + `coachingPoints`
 
 **Flutter equivalent:** `MeetingPrepAgent` → `PreVisitBriefViewModel`
 

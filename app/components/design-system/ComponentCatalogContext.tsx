@@ -12,7 +12,7 @@ export const TIER_BY_SECTION: Record<string, LibraryTier> = {
   "search-field": "Molecules", "section-header": "Molecules", "scroll-top-bar": "Molecules", banner: "Molecules",
   "error-state": "Molecules", menus: "Molecules", toast: "Molecules",
   drawer: "Organisms", "action-item-list": "Organisms", "action-item-drawer": "Organisms", "engagements-drawer": "Organisms",
-  "insight-card": "Organisms", "ai-review": "Organisms", "account-picker": "Organisms", "alert-dialog": "Organisms",
+  "insight-card": "Organisms", "grow-protect": "Organisms", "ai-review": "Organisms", "account-picker": "Organisms", "alert-dialog": "Organisms",
   "account-chat": "Organisms", "feedback-widget": "Organisms",
 };
 
