@@ -23,6 +23,8 @@ The prototype uses Next.js with a structure that intentionally mirrors Flutter's
 
 ## Design Token Mapping
 
+> **Superseded in part.** `active-listening` now gets its tokens generated from the `design-system` repo (`rps design-sync --ref vX.Y.Z` → `lib/view/theme/design_tokens.dart`). Use the generated classes, not the hex values below. The block below is kept to show how roles map to ThemeData.
+
 The prototype pins the official token file and maps it to generated CSS. Active-listening generates `lib/view/theme/design_tokens.dart` from the same release. Consume those generated constants; do not restate values in a second Dart theme file. The new typography and weight classes follow the mapping proposal in the official design-system PR.
 
 ```dart
@@ -150,89 +152,59 @@ For Halosight-specific icons (chain, branch, standalone, menu), use `flutter_svg
 
 ---
 
-## Component Handoff Reference
+## Component Handoff
 
-### AccountListItem
-**Prototype:** `app/components/accounts/AccountListItem.tsx`  
-**Flutter equivalent:** `lib/view/_widget/account_list/accounts_view_account_list_item.dart`
+### Where this lands
 
-One widget with a `variant` enum (`owned`, `crm`, `home`). The full spec — props, layout, token paths, anti-patterns,
-changelog — lives in the component's `FLUTTER HANDOFF` comment and its `docs/component-registry.ts` entry; the live
-variants and the `CountBadge` sub-component are on `/design-system#account-list-item`. `crm` and `home` rows sit inside
-`ListCard` (`components/ui/ListCard.tsx`: card fill, hairline border, radius).
+This work **updates and replaces the existing shared library in `active-listening` at `lib/view/_widget/`**. It does not start a new repo or a parallel library. Where a production widget already exists, update it to match the prototype's spec. Where none exists, add a new widget in the right tier.
 
-### AccountTypeIcon
-**Prototype:** `app/components/accounts/AccountTypeIcon.tsx`  
-**Flutter equivalent:** `CustomPainter` or SVG widget
+The production library is organized by atomic-design tier (see `active-listening/AGENTS.md`):
 
-```
-Widget type: StatelessWidget
-Props: type (AccountType: corporate | branch | standalone)
-Size: 18×18
-corporate: layered diamond/chain icon — stroked paths, --md-sys-color-text-muted top layer, --md-sys-color-text-disabled lower
-branch: rectangle outline with dot grid
-standalone: rectangle outline with horizontal dash
-```
+| Tier | What goes there |
+|---|---|
+| `atoms/` | Built only from raw Flutter primitives. No other `_widget/` dependency, no ViewModel. Buttons, pills, spinners, labels. |
+| `molecules/` | A few atoms composed into a generic unit. Form fields, error and info boxes, list cards, tab rows. |
+| `organisms/` | Larger, self-contained pieces with their own behavior. Sheets, dialogs, toasts, popover menus, search field. |
+| `templates/` | A full page frame (today `HalosightScaffold`). |
 
-### SortMenu
-**Prototype:** `app/components/accounts/SortMenu.tsx`  
-**Flutter equivalent:** `PopupMenuButton<SortOption>` or custom overlay
+A widget used by one feature, written in that feature's vocabulary, lives in `lib/feature/<feature_name>/view/` instead.
 
-```
-Widget type: StatefulWidget (manages open/close)
-Props: current (SortOption), onChange (Function)
-Trigger:
-  Size: 40×40, radius: rounded-xl
-  Background: --md-sys-color-dark-secondary
-  Icon: sort (3 horizontal bars), --md-sys-color-text-muted
-  On open: trigger fades + scales down (opacity 0, scale 0.85, 120ms)
-Dropdown:
-  Background: --md-sys-color-dark-tertiary
-  Radius: --radius-xl
-  Padding: 16px top/bottom, 20px sides
-  Shadow: --elevation-3
-  Row layout: [16px check slot | 12px gap | label text]
-  Check icon: visible on selected row only
-  All labels: --md-sys-color-text-primary, text-base (16px)
-Options: alphabetical | distance | lastVisited | company
-State: isOpen bool
-Animation (iOS UIMenu style):
-  Origin: top-right corner of trigger — menu's top-right corner is anchored to button position
-  Open: scale 0.01→1 + opacity 0→1, spring (stiffness 380, damping 22, mass 0.9)
-  Rows: stagger-fade in, 40ms apart, starting at 60ms after open begins
-  Close: scale 1→0.01 + opacity 1→0, no bounce (quick snap ~150ms)
-  Flutter: AnimationController + CurvedAnimation(curve: spring) + ScaleTransition,
-           transformAlignment: Alignment.topRight
-```
+### Prototype labels → Flutter location
 
-### Icon
-**Prototype:** `app/components/ui/Icon.tsx`  
-**Flutter equivalent:** `Icon(Symbols.name)` from `material_symbols_icons`
+The labels are in `docs/component-inventory.md`.
 
-```
-Widget type: StatelessWidget
-Props:
-  name: string (Material Symbols icon name)
-  fill: bool (default false)
-  size: number (default 24)
-  weight: 100|200|300|400|500|600|700 (default 400)
-  grade: number (default 0)
-Renders Material Symbols Rounded via variable font
-Color: currentColor (controlled via className or style)
-```
+| Label | Where it goes in Flutter |
+|---|---|
+| **Library** | `lib/view/_widget/`, in the tier that matches its composition |
+| **Feature** | `lib/feature/<feature_name>/view/` |
+| **Furniture** | Never converted. Prototype scaffolding only. |
 
-### MenuIcon
-**Prototype:** `app/components/ui/MenuIcon.tsx`  
-**Flutter equivalent:** `CustomPainter` or inline `Icon(Symbols.menu)`
+### Where the spec lives
 
-```
-Widget type: StatelessWidget
-Props: size (default 32), color (default --md-sys-color-text-muted)
-SVG: two pill-shaped bars
-  Top bar: full width (32px), height 5px, y=7, rx=2.5
-  Bottom bar: 56% width (18px), height 5px, y=19, rx=2.5
-Use: top nav left — triggers side drawer / menu overlay
-```
+| Source | What it gives you |
+|---|---|
+| `/design-system` page (`app/app/design-system/page.tsx`) | Every component live, with variants and states. The visual spec. |
+| `docs/component-registry.ts` | Per component: description, token paths, props, usage and anti-usage, suggested Flutter file. The written spec. |
+| `FLUTTER HANDOFF` comment at the top of each component file | Widget type, state, data source, tokens, behavior notes. |
+| `docs/component-inventory.md` | The conversion checklist: label, status and known drift for every component. |
+
+The `flutterEquivalent` paths in the registry are suggestions, and many are flat (`lib/view/_widget/<name>.dart`). Put the widget in the tier folder that matches its composition.
+
+### Per component
+
+1. Open its area on `/design-system` and read its registry entry and handoff comment.
+2. Look in `lib/view/_widget/` for an existing widget. Read its `///` dartdoc. Likely matches by name include `halosight_text_field`, `halosight_toast`, `halosight_bottom_sheet`, `halosight_popover_menu`, `halosight_confirm_dialog`, `search_field`, `halosight_list_card`, and the `atoms/button/` widgets. Confirm each match; don't assume.
+3. If a widget exists, update it to the spec. If the two disagree on a decision, raise it with design instead of picking one.
+4. If none exists, add one in the right tier with a `///` dartdoc.
+5. Use the generated design tokens, never hex values copied from the prototype. Tokens are listed per component in the registry.
+
+### Known drift to resolve while converting
+
+These are recorded per row in `docs/component-inventory.md`. Examples:
+- Hand-built teal buttons in `ConvertToAccountSheet` and `NoteSheet`. The prototype Button has no teal fill yet.
+- Hand-built round buttons in `AIReviewOverlay` and the close button in `AccountPickerSheet`.
+- `CreateAccountSheet` duplicates `CreateLeadSheet`. Build one widget.
+- `MiniCalendar` is a prototype stand-in. Flutter uses the platform date picker.
 
 ---
 
@@ -274,18 +246,8 @@ page.tsx state            →    AccountsViewModel (BLoC/Cubit)
 
 ## Production Flutter Component Library
 
-Existing reusable components in production:
-- `HalosightFilledButton` → `lib/view/_widget/button/halosight_filled_button.dart`
-- `HalosightUnfilledButton` → `lib/view/_widget/button/halosight_unfilled_button.dart`
-- `AccountsViewAccountListItem` → `lib/view/_widget/account_list/accounts_view_account_list_item.dart`
-- `AccountsViewAccountGroup` → `lib/view/_widget/account_list/accounts_view_account_group.dart`
-- `EngagementMenuDrawer` → `lib/view/_widget/account_list/engagement_menu_drawer.dart`
-- `HalosightGlassContainer` → `lib/view/_widget/halosight_glass_container.dart`
-- `SlidingUnderlay` → `lib/view/_widget/sliding_underlay.dart`
-- `ListItemContainer` → `lib/view/_widget/list_item_container.dart`
-
-Check whether a production widget already exists before creating a net-new component.
+The library lives in `active-listening/lib/view/_widget/`, organized as `atoms/`, `molecules/`, `organisms/` and `templates/` (about 100 widget files as of 2026-11-20). List those folders and read each class's `///` dartdoc before building anything. The previous list in this section was out of date; the folder and its dartdoc are the source of truth.
 
 ---
 
-*Last updated: 2026-05-17*
+*Last updated: 2026-11-23*
