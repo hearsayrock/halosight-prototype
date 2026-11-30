@@ -15,7 +15,7 @@
  *
  * Sizes: md 48px / 15px type / 24px sides · sm 44px / 14px / 20px (text variant: 40 and 36px, 16 / 16)
  * Variants:
- *   filled   — color.brand.coral-dark fill, color.text.on-coral label (fill: indigo, danger, white, teal = brand.teal + text.inverse)
+ *   filled   — color.brand.coral-dark fill, color.text.on-coral label (fill: indigo, danger, white, teal = brand.teal + text.on-teal)
  *   tonal    — color.dark.tertiary fill, color.neonindigo label
  *   outlined — 1.5px border + label: default = dark.tertiary / text.primary · indigo = neonindigo · danger = brand.coral
  *   text     — no fill, color.neonindigo label
@@ -73,7 +73,7 @@ export default function Button({
       : fill === "white"
       ? { background: "var(--md-sys-color-surface-static-white)", color: "var(--md-sys-color-text-on-white)" }
       : fill === "teal"
-      ? { background: "var(--md-sys-color-brand-teal)", color: "var(--md-sys-color-text-inverse)" }
+      ? { background: "var(--md-sys-color-brand-teal)", color: "var(--md-sys-color-text-on-teal)" }
       : { background: "var(--md-sys-color-brand-coral-dark)", color: "var(--md-sys-color-text-on-coral)" }) :
     variant === "tonal"    ? (tone === "success"
       ? { background: "var(--md-sys-color-dark-secondary)", color: "var(--md-sys-color-success)" }
