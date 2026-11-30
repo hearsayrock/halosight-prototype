@@ -2595,6 +2595,75 @@ open(account.name);` }],
     changelog: ["2026-11-18: new."],
   },
 
+
+  // ── RecordDetail ──────────────────────────────────────────────────────────
+  {
+    name: "RecordDetail",
+    category: "feature",
+    type: "interactive",
+    description:
+      "The body of one record inside RecordDrawer. Exports OpportunityDetail (amount, close date, description, stage progress, activity, action items) and RiskDetail (dollars at risk, identified date, severity and urgency pickers, activity, action items, Mark resolved, This isn't a risk), plus RecordSection, StageProgress and RiskFieldSelect.",
+    file: "app/components/accounts/RecordDetail.tsx",
+    designSystemSection: "#grow-protect",
+    flutterEquivalent: "opportunity_detail.dart, risk_detail.dart, stage_progress.dart, risk_field_select.dart (place under lib/feature/<feature>/view/)",
+    tokens: {
+      required: [
+        { token: "color.brand.teal.light", role: "opportunity amount, section headers" },
+        { token: "color.brand.coral.light", role: "dollars at risk" },
+        { token: "color.neonindigo.base / light", role: "stage progress" },
+        { token: "color.dark.secondary / tertiary", role: "picker fill, stage bars" },
+        { token: "color.alpha.white-10", role: "picker stroke" },
+        { token: "color.text.primary / secondary / muted", role: "title, description, notes" },
+        { token: "radius.md / full", role: "pickers, bars" },
+      ],
+      forbidden: ["Raw hex or rgba values"],
+    },
+    props: [
+      { name: "opportunity / risk", type: "record", required: true, description: "The record shown (OpportunityDetail or RiskDetail)." },
+      { name: "onChange", type: "(patch) => void", required: true, description: "Stage, severity and urgency edits flow back to the account's records." },
+      { name: "onResolve / onDismiss", type: "() => void", required: false, description: "Risks only." },
+    ],
+    usage: {
+      patterns: [{ name: "inside the record view", when: "Showing one opportunity or risk", code: `<OpportunityDetail ... />` }],
+      antiPatterns: [{ scenario: "Opening it as its own sheet", why: "RecordDrawer owns the sheet, Previous and Next", instead: "Render it inside RecordDrawer" }],
+    },
+    aiHints: { priority: "medium", useWhen: ["Showing one opportunity or risk"], neverUseFor: ["A list of records, which is RecordDrawer's list view"], alwaysRemember: ["The edit pencil and Add dollars at risk are stubbed with a Coming soon toast"] },
+    changelog: ["2026-11-30: registry entry added from the component's handoff comment."],
+  },
+
+  // ── RecordActivity ────────────────────────────────────────────────────────
+  {
+    name: "RecordActivity",
+    category: "feature",
+    type: "interactive",
+    description:
+      "The ACTIVITY card for an opportunity or risk: a big day count and a timeline with one dot per visit. Tap a dot for that visit's quote, or the card for every quote, newest first. Also exports EvidenceCard.",
+    file: "app/components/accounts/RecordActivity.tsx",
+    designSystemSection: "#grow-protect",
+    flutterEquivalent: "record_activity.dart, evidence_card.dart (place under lib/feature/<feature>/view/)",
+    tokens: {
+      required: [
+        { token: "color.dark.primary / secondary / tertiary", role: "card, timeline" },
+        { token: "color.brand.teal.light", role: "line up to today, Today chip" },
+        { token: "color.semantic.success", role: "Grow quote bar" },
+        { token: "color.brand.coral.light", role: "Protect quote bar" },
+        { token: "color.neonindigo.base", role: "chevron" },
+        { token: "radius.lg / full", role: "card, dots" },
+      ],
+      forbidden: ["Raw hex or rgba values"],
+    },
+    props: [
+      { name: "tone", type: "\"grow\" | \"protect\"", required: true, description: "Sets the accent and quote bar." },
+      { name: "evidence", type: "ResolvedEvidence[]", required: true, description: "Visits with quotes." },
+      { name: "onOpenActivity", type: "(id) => void", required: true, description: "Opens the interaction." },
+    ],
+    usage: {
+      patterns: [{ name: "inside the record view", when: "Showing the visits behind a record", code: `<RecordActivity ... />` }],
+      antiPatterns: [{ scenario: "Opening it as its own sheet", why: "RecordDrawer owns the sheet, Previous and Next", instead: "Render it inside RecordDrawer" }],
+    },
+    aiHints: { priority: "medium", useWhen: ["Showing the visits behind a record"], neverUseFor: ["A general activity feed"], alwaysRemember: ["Every claim links back to the visit it came from"] },
+    changelog: ["2026-11-30: registry entry added from the component's handoff comment."],
+  },
   // ── RecordGauge ──────────────────────────────────────────────────────────────
   {
     name: "RecordGauge",

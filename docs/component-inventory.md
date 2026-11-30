@@ -28,7 +28,7 @@
 
 ## Caveats
 
-- **Source of truth:** Claude Design plus this branch (`playground/component-updates`). Other playground branches are not reconciled; each component is rebuilt from its Claude Design version (see the handoff workflow).
+- **Source of truth:** Claude Design plus `main`. Other playground branches are not reconciled; each component is rebuilt from its Claude Design version (see the handoff workflow).
 - **Missing the handoff comment (product components):** none.
 - **Not in the registry yet (product components):** none.
 - **Out of scope for components:** screens (`app/(mobile)/**/page.tsx`) are not listed here.
@@ -59,7 +59,7 @@ _Reusable widgets. These become the shared Flutter component library._
 | 12 | **Icon**<br>`ui/Icon.tsx` | Material Symbols wrapper (fill, size, weight, grade). | 27 files (nearly everywhere) | ✓ | ✓ | 0 | Used in 26 files. | ☐ |
 | 13 | **KebabMenu**<br>`ui/KebabMenu.tsx` | Overflow menu with an optional destructive item. | Account detail | ✓ | ✓ | 0 | Registry entry and design-system area (More Menu) added 2026-11-09. | ☐ |
 | 14 | **MenuIcon**<br>`ui/MenuIcon.tsx` | Two-bar menu glyph that opens the drawer. | Companies / home / items, design-system page | ✓ | ✓ | 0 |  | ☐ |
-| 15 | **NoteSheet**<br>`ui/NoteSheet.tsx` | Bottom sheet to add an optional note after completing an item. | Account detail, Companies / home / items, Interaction detail, Tasks | ✓ | ✓ | 1 | Registry entry added 2026-11-09. The Done button is hand-built teal (no teal Button fill). | ☐ |
+| 15 | **NoteSheet**<br>`ui/NoteSheet.tsx` | Bottom sheet to add an optional note after completing an item. | Account detail, Companies / home / items, Interaction detail, Tasks | ✓ | ✓ | 1 | Registry entry added 2026-11-09. The Done button is hand-built teal; switch to Button `fill="teal"`. | ☐ |
 | 16 | **ScrollAwareTopBar**<br>`ui/ScrollAwareTopBar.tsx` | Floating back bar: glass circle once scrolled, right-hand slot hides on scroll. | Action item, Profile, Review | ✓ | ✓ | 0 | Registry entry and design-system area (Scroll Top Bar) added 2026-11-09. Handoff comment tokens corrected. | ☐ |
 | 17 | **Skeleton**<br>`ui/Skeleton.tsx` | Shimmer loading placeholders (single bone and composed skeletons). | Account detail, Companies / home / items | ✓ | ✓ | 0 | Registry entry and design-system area (Skeleton) added 2026-11-09. Bone radius is a number in px. | ☐ |
 | 18 | **VisitedFilterDropdown**<br>`ui/VisitedFilterDropdown.tsx` | "Last visited" filter with presets and a custom date range. | Companies / home / items, SortMenu | ✓ | ✓ | 1 | Registry entry added 2026-11-09 (shares the Filter Pill area). Open-state arrow is a raw white at 70% (no token). | ☑ Library |
@@ -90,7 +90,7 @@ _Built for one flow. These become Flutter feature widgets, not shared library co
 |---|---|---|---|---|---|---|---|---|
 | 19 | **AccountPickerSheet**<br>`accounts/AccountPickerSheet.tsx` | Sheet to choose which account a capture belongs to. | CaptureWidget | ✓ | ✓ | 0 | Registry entry and design-system area (Account Picker) added 2026-11-09. Close button is hand-built, not IconButton. | ☐ |
 | 20 | **AddActionItemSheet**<br>`accounts/AddActionItemSheet.tsx` | Create-action-item sheet (title plus MiniCalendar). | Account detail, Interaction detail | ✓ | ✓ | 0 | Handoff comment and registry entry added 2026-11-09. Day chips are hand-built; the edit drawer has its own DateChips. | ☐ |
-| 21 | **ConvertToAccountSheet**<br>`accounts/ConvertToAccountSheet.tsx` | Multi-step sheet to convert a lead to an account, with an optional deal. | Account detail | ✓ | ✓ | 1 | Registry entry added 2026-11-09. The Convert button and success step are hand-built teal. | ☐ |
+| 21 | **ConvertToAccountSheet**<br>`accounts/ConvertToAccountSheet.tsx` | Multi-step sheet to convert a lead to an account, with an optional deal. | Account detail | ✓ | ✓ | 1 | Registry entry added 2026-11-09. The Convert button and success step are hand-built teal; switch to Button `fill="teal"`. | ☐ |
 | 23 | **CreateLeadSheet**<br>`accounts/CreateLeadSheet.tsx` | Shared create sheet with optional initial name and duplicate detection. | Companies / home / items | ✓ | ✓ | 0 | Absorbs CreateAccountSheet; search flow uses `initialName` and disables duplicate detection. | ☐ |
 | 24 | **AIReviewOverlay**<br>`capture/AIReviewOverlay.tsx` | Post-visit "Here's the read" screen: AI-extracted CRM fields, edit by voice or text. | CaptureWidget | ✓ | ✓ | 0 | Registry entry and design-system area (AI Review) added 2026-11-09. Raw input in the focused field moved to TextField (bare). Save and Use defaults are hand-built round buttons. | ☐ |
 | 25 | **CaptureWidget**<br>`capture/CaptureWidget.tsx` | Persistent capture bar: recording, finishing and ready states, with account switching. | mobile layout | ✓ | ✓ | 0 | Registry entry and handoff comment added 2026-11-09; raw colors moved to tokens. No design-system area (needs capture context). | ☐ |

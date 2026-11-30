@@ -220,7 +220,7 @@ The `flutterEquivalent` paths in the registry are suggestions, and many are flat
 ### Known drift to resolve while converting
 
 These are recorded per row in `docs/component-inventory.md`. Examples:
-- Hand-built teal buttons in `ConvertToAccountSheet` and `NoteSheet`. The prototype Button has no teal fill yet.
+- Hand-built teal buttons in `ConvertToAccountSheet` and `NoteSheet`. The prototype Button now has `fill="teal"`; use it.
 - Hand-built round buttons in `AIReviewOverlay` and the close button in `AccountPickerSheet`.
 - `CreateAccountSheet` duplicates `CreateLeadSheet`. Build one widget.
 - `MiniCalendar` is a prototype stand-in. Flutter uses the platform date picker.
