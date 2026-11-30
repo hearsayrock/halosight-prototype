@@ -2,9 +2,6 @@
    generated/design-tokens.css from the pinned release. The legacy light-theme
    block below is retained as-is and is not part of token sync. */
 :root {
-  /* Release v0.5 compatibility fallback; official alpha tokens are pending in v0.6. */
-  --md-sys-color-alpha-bg-glass: rgba(17, 20, 32, 0.82);
-  --md-sys-color-alpha-scrim: rgba(0, 0, 0, 0.60);
   --gradient-login: radial-gradient(ellipse 70% 60% at 50% 40%, var(--md-sys-color-legacy-login-gradient-core) 0%, var(--md-sys-color-legacy-login-gradient-mid) 40%, var(--md-sys-color-background) 100%);
   --gradient-ai-dark: radial-gradient(ellipse at 25% 30%, color-mix(in srgb, var(--md-sys-color-neonindigo) 85%, transparent) 0%, transparent 55%), radial-gradient(ellipse at 75% 70%, color-mix(in srgb, var(--md-sys-color-brand-coral) 90%, transparent) 0%, transparent 55%), var(--md-sys-color-indigo);
   --gradient-ai-light:   radial-gradient(ellipse at 25% 30%, rgba(179,184,255,0.85) 0%, transparent 55%), radial-gradient(ellipse at 75% 70%, rgba(255,143,130,0.9) 0%, transparent 55%), #A8AAEE;

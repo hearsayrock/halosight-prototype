@@ -1,10 +1,11 @@
-/* Generated from halosight/design-system v0.5.0 (553fab8407920f6d35c4262be0d770ab4a04bca5). Do not edit. */
+/* Generated from halosight/design-system v0.7.0 (7a37382689928c7941ed2582752f8cc836109f8a). Do not edit. */
 @theme {
   --md-sys-color-background: #111420;
   --md-sys-color-surface-dim: #171B29;
   --md-sys-color-surface-white: #FFFFFF;
   --md-sys-color-surface-light: #F8FAFC;
   --md-sys-color-surface-gray: #F1F5F9;
+  --md-sys-color-surface-static-white: #FFFFFF;
   --md-sys-color-dark-void: #04050B;
   --md-sys-color-dark: #0D0F1A;
   --md-sys-color-dark-primary: #1A1D29;
@@ -15,6 +16,10 @@
   --md-sys-color-text-muted: #8B94A8;
   --md-sys-color-text-disabled: #5D667A;
   --md-sys-color-text-inverse: #111420;
+  --md-sys-color-text-on-coral: #FFFFFF;
+  --md-sys-color-text-on-accent: #FFFFFF;
+  --md-sys-color-text-on-teal: #FFFFFF;
+  --md-sys-color-text-on-white: #111420;
   --md-sys-color-neonindigo-light: #B3B8FF;
   --md-sys-color-neonindigo: #8B92FF;
   --md-sys-color-neonindigo-dark: #6B72E8;
@@ -50,6 +55,8 @@
   --md-sys-color-alpha-neonindigo-10: rgba(179, 184, 255, 0.10);
   --md-sys-color-alpha-neonindigo-glass: rgba(179, 184, 255, 0.10);
   --md-sys-color-alpha-dark-glass: rgba(255, 255, 255, 0.18);
+  --md-sys-color-alpha-bg-glass: rgba(17, 20, 32, 0.82);
+  --md-sys-color-alpha-scrim: rgba(0, 0, 0, 0.60);
   --md-sys-color-ext-cyan: #5BBFCC;
   --md-sys-color-ext-lime: #89B347;
   --md-sys-color-ext-orange: #C97A42;
@@ -89,10 +96,10 @@
   --spacing-12: 48px;
   --spacing-16: 64px;
   --elevation-0: none;
-  --elevation-1: 0 1px 2px 0 rgba(0,0,0,0.35);
-  --elevation-2: 0 1px 2px 0 rgba(0,0,0,0.35);
-  --elevation-3: 0 4px 8px 3px rgba(0,0,0,0.20);
-  --elevation-4: 0 6px 10px 4px rgba(0,0,0,0.20);
+  --elevation-1: 0px 1px 2px 0px rgba(0,0,0,0.35);
+  --elevation-2: 0px 1px 2px 0px rgba(0,0,0,0.35);
+  --elevation-3: 0px 4px 8px 3px rgba(0,0,0,0.20);
+  --elevation-4: 0px 6px 10px 4px rgba(0,0,0,0.20);
   --font-sans: Barlow, system-ui, sans-serif;
   --font-serif: "Roboto Slab", Georgia, serif;
   --font-icon: "Material Symbols Rounded";
@@ -203,11 +210,6 @@
   --md-sys-color-brand-teal-hover: var(--md-sys-color-brand-teal-light);
   --md-sys-color-dark-elevated: var(--md-sys-color-legacy-surface-elevated);
   --md-sys-color-dark-base: var(--md-sys-color-dark);
-  --md-sys-color-surface-static-white: var(--md-sys-color-surface-white);
-  --md-sys-color-text-on-coral: var(--md-sys-color-surface-white);
-  --md-sys-color-text-on-accent: var(--md-sys-color-surface-white);
-  --md-sys-color-text-on-teal: var(--md-sys-color-surface-white);
-  --md-sys-color-text-on-white: var(--md-sys-color-text-inverse);
   --palette-green: var(--md-sys-color-semantic-success);
   --palette-amber: var(--md-sys-color-semantic-warning);
   --palette-red: var(--md-sys-color-semantic-error);
