@@ -16,7 +16,7 @@
  *   It sits just under the status bar / island, centered (top: 40 in the prototype frame, level with the back / menu buttons; pass `top` for other headers); pill toasts carry a title only. Spinner and check are ToastSpinner / ToastCheck.
  *
  * Behaviour (the rules, from the product team's reference toasts and published guidance):
- *   - One line of title, optional description, never more than 2 lines of text in total (clamped)
+ *   - Title, optional description, never more than 3 lines of text in total (clamped: title 3 alone, or 1 + 2 with a description)
  *   - At most one action, a plain text button ("Undo", "View", "Change"). Anything else belongs on the screen itself
  *   - Auto-dismiss after 5s, or 7s when there is an action (more time to reach it). Pressing or hovering pauses the timer
  *   - `duration: null` keeps it up until dismissed and shows a close button; so does `dismissible`
@@ -64,7 +64,7 @@ const TONE = {
   error:   { fill: "var(--md-sys-color-dark-secondary)", edge: "color-mix(in srgb, var(--md-sys-color-semantic-error) 32%, transparent)", icon: "var(--md-sys-color-semantic-error)", defaultIcon: "error" },
 } as const;
 
-const clamp2: React.CSSProperties = { display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" };
+const clamp = (lines: number): React.CSSProperties => ({ display: "-webkit-box", WebkitLineClamp: lines, WebkitBoxOrient: "vertical", overflow: "hidden" });
 
 /** In-progress indicator for pill toasts: a 3/4 ring that turns. Takes the text color of its surroundings. */
 export function ToastSpinner({ size = 18 }: { size?: number }) {
@@ -171,8 +171,8 @@ export function ToastCard({ tone = "neutral", title, description, leading, actio
           <div className="flex-shrink-0">{lead}</div>
         ) : null}
         <div className="flex-1 min-w-0">
-          <p className="text-15-bold" style={{ color: "var(--md-sys-color-text-primary)", ...(description ? {} : clamp2) }}>{title}</p>
-          {description && <p className="text-sm" style={{ color: "var(--md-sys-color-text-muted)", ...clamp2 }}>{description}</p>}
+          <p className="text-15-bold" style={{ color: "var(--md-sys-color-text-primary)", ...clamp(description ? 1 : 3) }}>{title}</p>
+          {description && <p className="text-sm" style={{ color: "var(--md-sys-color-text-muted)", ...clamp(2) }}>{description}</p>}
         </div>
         {action && (
           <button
