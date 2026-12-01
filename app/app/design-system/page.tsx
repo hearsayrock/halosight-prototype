@@ -2111,7 +2111,7 @@ export default function DesignSystemPage() {
               <VariantCard
                 name="With description"
                 prop="description"
-                description="A second line of muted text for context. Title and description together stay within two lines."
+                description="A second line of muted text for context. Title and description together stay within three lines."
               >
                 <div style={{ padding: 16 }}>
                   <ToastCard tone="success" title="Visit saved" description="Synced to Salesforce · Acme Co" action={{ label: "View", onPress: () => {} }} />

@@ -1163,7 +1163,7 @@ import AccountTypeIcon from "@/components/accounts/AccountTypeIcon";
     },
     props: [
       { name: "visible", type: "boolean", required: true, description: "Controlled by the caller (Toast only)." },
-      { name: "title / description", type: "string", required: true, description: "Title required. Two lines of text at most." },
+      { name: "title / description", type: "string", required: true, description: "Title required. Three lines of text at most." },
       { name: "tone", type: '"neutral" | "success" | "error"', required: false, default: '"neutral"', description: "Surface, icon and announcement." },
       { name: "leading", type: "string | ReactNode", required: false, description: "Icon name or a node (thumbnail). Defaults per tone." },
       { name: "action", type: "{ label, onPress }", required: false, description: "One text action; closes the toast unless dismissOnAction is false." },
@@ -1185,7 +1185,7 @@ show({ title: "Interaction deleted", action: { label: "Undo", onPress: restore }
       neverUseFor: ["Decisions, long messages, or anything the user must act on — use AlertDialog or an inline message"],
       alwaysRemember: ["Any action on a toast should also be available on the screen, except Undo", "Errors that need attention should persist (duration null) with a close button"],
     },
-    changelog: ["2026-11-02: added the `pill` shape (top, full radius) with ToastSpinner / ToastCheck and show(..., { replace: true }), matching how the website shows a note preparing then ready.", "2026-11-02: new. Replaces the old CompletionToast look (CompletionToast now wraps it). Interaction delete shows a Toast with Undo.", "2026-11-02: the pill replaced the capture widget's finalizing/ready bar states (tap Note ready to open the note), the home preview banner (?note=processing|multiprocess|failed) and the account page Preparing note card."],
+    changelog: ["2026-12-01: text cap raised from 2 to 3 lines (title 3 alone, or 1 + description 2), so longer error messages are not cut off.", "2026-11-02: added the `pill` shape (top, full radius) with ToastSpinner / ToastCheck and show(..., { replace: true }), matching how the website shows a note preparing then ready.", "2026-11-02: new. Replaces the old CompletionToast look (CompletionToast now wraps it). Interaction delete shows a Toast with Undo.", "2026-11-02: the pill replaced the capture widget's finalizing/ready bar states (tap Note ready to open the note), the home preview banner (?note=processing|multiprocess|failed) and the account page Preparing note card."],
   },
 
   // ── EngagementsDrawer ───────────────────────────────────────────────────────
