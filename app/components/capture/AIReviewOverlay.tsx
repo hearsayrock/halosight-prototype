@@ -20,7 +20,7 @@
  *   - high: indigo value and a sparkle; a soft indigo outline
  *   - uncertain: a dashed indigo outline and a muted value ("Add…" when empty)
  *   - confirmed (the rep edited it, or the voice answer filled it): a green outline and tint, a check, primary-colour value
- *   - focused: tap a card and it becomes a text field with a 1.5px indigo stroke. Leaving it saves the text and marks it confirmed; empty text is ignored
+ *   - focused: tap a card and it becomes a text field with a border-width.focus indigo stroke. Leaving it saves the text and marks it confirmed; empty text is ignored
  * The demo "hold to talk" plays a scripted sequence: the phone and lead status fields fill in by voice and turn confirmed.
  * Text editing is TextField (bare): the card owns the outline and tint.
  *
@@ -178,7 +178,7 @@ export function FieldCard({ field, onSave }: FieldCardProps) {
   }, [field.value, isEmpty, focused]);
 
   const border = focused
-    ? "1.5px solid color-mix(in srgb, var(--md-sys-color-neonindigo) 60%, transparent)"
+    ? "var(--border-width-focus) solid color-mix(in srgb, var(--md-sys-color-neonindigo) 60%, transparent)"
     : isConfirmed
     ? "1px solid color-mix(in srgb, var(--md-sys-color-semantic-success) 45%, transparent)"
     : isUncertain

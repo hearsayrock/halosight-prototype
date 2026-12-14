@@ -6,7 +6,7 @@
  * Props: value, onChange, placeholder, size ("sm" | "md" | "lg"), inputRef?, active? (force the active stroke), trailing? (e.g. an "ALL" tag),
  *        endSlot? (a control inside the pill after the clear button, e.g. the sort menu)
  * Sizes: sm 36 tall / 14 text / 16 icon · md 44 / 15 / 18 (default) · lg 48 / 17 / 20
- * Active stroke: a 1.5px neonindigo outline and indigo icon while the field has focus, or whenever `active` is set. Every search bar in the
+ * Active stroke: a border-width.focus neonindigo outline and indigo icon while the field has focus, or whenever `active` is set. Every search bar in the
  *        app is this one component, so they all light up the same way.
  * Built on TextField, so its states (default, active, filled) are the app-wide ones. It adds only the search icon, the clear dot and the sizes.
  * Flutter equivalent: halosight_search_field.dart (a HalosightTextField with a search icon, clearable, pill)

@@ -1,4 +1,4 @@
-/* Generated from halosight/design-system v0.7.0 (7a37382689928c7941ed2582752f8cc836109f8a). Do not edit. */
+/* Generated from halosight/design-system v0.8.0 (8d9f4a9f1b7403a55616c786202cfe72e3a7c85e). Do not edit. */
 @theme {
   --md-sys-color-background: #111420;
   --md-sys-color-surface-dim: #171B29;
@@ -95,6 +95,7 @@
   --spacing-10: 40px;
   --spacing-12: 48px;
   --spacing-16: 64px;
+  --border-width-focus: 1.5px;
   --elevation-0: none;
   --elevation-1: 0px 1px 2px 0px rgba(0,0,0,0.35);
   --elevation-2: 0px 1px 2px 0px rgba(0,0,0,0.35);
