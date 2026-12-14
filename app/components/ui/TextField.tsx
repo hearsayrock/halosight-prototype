@@ -9,9 +9,9 @@
  * Sizes: sm 36 tall / 14 text / 16 icon · md 44 / 15 / 18 · lg 48 / 17 / 20 (default) · xl 56 / 17 / 22 (the chat composer). Multi-line grows with `rows` and always uses 16 text.
  * States (all one widget, the ring is an inset box-shadow so a parent with overflow hidden can't clip it):
  *   - default: empty. Fill color.dark.secondary, no stroke, muted placeholder.
- *   - active:  focused. A 1.5px neonindigo stroke (and the leading icon turns indigo). Caret is brand coral.
+ *   - active:  focused. A border-width.focus neonindigo stroke (and the leading icon turns indigo). Caret is brand coral.
  *   - filled:  has text, not focused. Same fill with a hairline alpha-white-10 stroke, so a completed field reads as done.
- *   - error / warning: a 1.5px error or warning stroke plus the helper line in the same color (warning is for soft problems such as
+ *   - error / warning: a border-width.focus error or warning stroke plus the helper line in the same color (warning is for soft problems such as
  *              a possible duplicate). Overrides the other strokes.
  *   - disabled: 50% opacity, not editable.
  * Shape: single-line is a full pill (radius.full); multi-line is radius.xl. Every text entry in the app is this one widget, so they all light up alike.
@@ -158,7 +158,7 @@ export default function TextField({
           padding: multiline ? "var(--spacing-4) var(--spacing-5)" : `0 ${actions ? "var(--spacing-2)" : z.padX} 0 ${z.padX}`,
           borderRadius: multiline ? "var(--radius-xl)" : "var(--radius-full)",
           background: "var(--md-sys-color-dark-secondary)",
-          boxShadow: `inset 0 0 0 1.5px ${ring}`,
+          boxShadow: `inset 0 0 0 var(--border-width-focus) ${ring}`,
           opacity: disabled ? 0.5 : 1,
           transition: "box-shadow 0.15s",
         }}

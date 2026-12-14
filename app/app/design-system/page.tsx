@@ -991,6 +991,24 @@ export default function DesignSystemPage() {
             <RadiusSwatch radius="100px" token="--radius-full" value="100px · M3: Full" />
           </div>
 
+          <SubHeader title="Border width" />
+          <div className="flex items-end gap-8 flex-wrap mb-16">
+            <div className="flex flex-col items-center gap-3">
+              <div
+                className="w-20 h-20"
+                style={{
+                  background: "var(--md-sys-color-dark-tertiary)",
+                  border: "var(--border-width-focus) solid var(--md-sys-color-neonindigo)",
+                  borderRadius: "var(--radius-full)",
+                }}
+              />
+              <div className="text-center">
+                <p className="text-[11px] font-mono font-semibold" style={{ color: "var(--md-sys-color-neonindigo)" }}>--border-width-focus</p>
+                <p className="text-[11px] font-mono" style={{ color: "var(--md-sys-color-text-disabled)" }}>1.5px · input focus, error, warning</p>
+              </div>
+            </div>
+          </div>
+
           {/* ── Spacing ───────────────────────────────────────────────── */}
           <SectionHeader
             id="spacing"

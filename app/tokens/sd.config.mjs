@@ -33,7 +33,7 @@ for (const token of resolved) {
   const [set, ...path] = token.path;
   if (set === "color") {
     put(properties, `--md-sys-color-${dropBase(path).join("-")}`, cssColor(token.value));
-  } else if (set === "radius" || set === "spacing") {
+  } else if (set === "radius" || set === "spacing" || set === "border-width") {
     put(properties, `--${set}-${dropBase(path).join("-")}`, cssDimension(token.value));
   } else if (set === "elevation") {
     put(properties, `--elevation-${dropBase(path).join("-")}`, cssShadow(token.value));
