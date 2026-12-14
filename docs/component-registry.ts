@@ -307,7 +307,7 @@ import AccountListItem from "@/components/accounts/AccountListItem";
       "Account picker, Add a note and the action item drawer. Four patterns cover every sheet (from the DELIVERY-2228 survey of 19): " +
       "Titled (DrawerTitle: heading or caps label, optional icon kept in its own color, optional actions, round IconButton close), " +
       "Form (DrawerHeader: Cancel | title | check), Actions (DrawerActions: full-width primary, or secondary + primary side by side, " +
-      "destructive always red text), and Plain (no title row or a caps label only; tall sheets like chat pass maxHeight). Titles are Barlow.",
+      "destructive always red text), and Plain (no title row or a caps label only; tall sheets like chat pass maxHeight; chat has no title, only history | new chat, minimize). Titles are Barlow.",
     file: "app/components/ui/Drawer.tsx",
     designSystemSection: "#drawer",
     flutterEquivalent: "HalosightDrawer — lib/view/_widget/halosight_drawer.dart (themed showModalBottomSheet)",

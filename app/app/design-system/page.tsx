@@ -1461,7 +1461,7 @@ export default function DesignSystemPage() {
               <VariantCard
                 name="Plain"
                 prop="<Drawer> + <DrawerBody>"
-                description="No title row, or only a caps label. Pickers (visit date) and short choice lists (feedback). Tall sheets like account chat pass maxHeight=&quot;94%&quot; and keep their own centered header."
+                description="No title row, or only a caps label. Pickers (visit date) and short choice lists (feedback). Tall sheets like account chat pass maxHeight=&quot;94%&quot;. Chat has no title: history on the left, new chat and minimize on the right."
                 notes={["DrawerBody: 16px sides, 12px top, 32px bottom", "Max height 88% by default; scrolls when taller", "Scrim: --md-sys-color-alpha-scrim; tap to close"]}
               >
                 <div style={{ background: "var(--md-sys-color-dark-primary)", borderRadius: "var(--radius-xl) var(--radius-xl) 0 0", margin: "var(--spacing-4) 0 0" }}>

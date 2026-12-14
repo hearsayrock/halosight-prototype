@@ -23,7 +23,7 @@
  *   3. Actions  — DrawerActions: one primary (full width), primary + secondary side by side, and/or a destructive text
  *                 action under them. Primary is filled indigo; destructive is always red text.
  *   4. Plain    — no title row, or just a caps label: pickers (visit date), choice lists (feedback). Tall sheets such as
- *                 chat pass maxHeight (e.g. "94%") and keep their own centered header.
+ *                 chat pass maxHeight (e.g. "94%"). Chat has no title: its own icon row (history | new chat, minimize).
  * Titles are Barlow (the app font), not the serif.
  *
  * Tokens: color.dark.primary, color.dark.secondary, color.dark.tertiary, color.alpha.scrim, color.alpha.white-10,
