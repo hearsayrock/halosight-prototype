@@ -15,16 +15,28 @@
  *   - 40×4 handle (color.dark.tertiary), 12px from the top
  *   - maxHeight default 88% of the phone, scrolls when taller; keyboardAware lifts it by --keyboard-inset
  *   - Content padding is the caller's job; DrawerBody gives the standard 16px sides / 12px top / 32px bottom
- * DrawerHeader is the Cancel | title | action row used by edit-style drawers.
  *
- * Tokens: color.dark.primary, color.dark.tertiary, color.alpha.scrim, color.text.primary, color.text.muted,
- *         color.neonindigo.base, radius.xl, radius.full, spacing.3, spacing.4, spacing.8
+ * Four patterns cover every sheet in the app (DELIVERY-2228 surveyed 19 of them):
+ *   1. Titled   — DrawerTitle: heading or small caps label, optional icon (kept in its own color, e.g. Grow teal,
+ *                 Protect coral), optional actions, round close button. Account details, Grow/Protect, record views.
+ *   2. Form     — DrawerHeader: Cancel | title | ✓ above a hairline. Edit item, Add item.
+ *   3. Actions  — DrawerActions: one primary (full width), primary + secondary side by side, and/or a destructive text
+ *                 action under them. Primary is filled indigo; destructive is always red text.
+ *   4. Plain    — no title row, or just a caps label: pickers (visit date), choice lists (feedback). Tall sheets such as
+ *                 chat pass maxHeight (e.g. "94%") and keep their own centered header.
+ * Titles are Barlow (the app font), not the serif.
+ *
+ * Tokens: color.dark.primary, color.dark.secondary, color.dark.tertiary, color.alpha.scrim, color.alpha.white-10,
+ *         color.text.primary, color.text.secondary, color.text.muted, color.neonindigo.base, color.error-light,
+ *         radius.xl, radius.full, spacing.1–8
  */
 
 import { useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import Icon from "@/components/ui/Icon";
+import IconButton from "@/components/ui/IconButton";
+import Button from "@/components/ui/Button";
 
 const noopSubscribe = () => () => {};
 
@@ -121,11 +133,11 @@ export function DrawerHeader({
       <button
         onClick={onCancel}
         className="active:opacity-60 transition-opacity"
-        style={{ minWidth: 64, minHeight: 44, textAlign: "left", fontSize: 16, fontWeight: 600, color: "var(--md-sys-color-text-muted)", fontFamily: "var(--font-serif)" }}
+        style={{ minWidth: 64, minHeight: 44, textAlign: "left", fontSize: 16, fontWeight: 600, color: "var(--md-sys-color-text-muted)" }}
       >
         Cancel
       </button>
-      <span style={{ fontSize: 18, fontWeight: 700, color: "var(--md-sys-color-text-primary)", fontFamily: "var(--font-serif)" }}>
+      <span style={{ fontSize: 18, fontWeight: 700, color: "var(--md-sys-color-text-primary)" }}>
         {title}
       </span>
       <button
@@ -136,6 +148,87 @@ export function DrawerHeader({
       >
         <Icon name="check" size={26} />
       </button>
+    </div>
+  );
+}
+
+/**
+ * Title row for a titled drawer: a heading (20/700) or a small caps label (14/600, 0.14em, text.muted), an optional
+ * leading icon in its own color, optional actions (e.g. an edit pencil), and the round close button (IconButton filled 32).
+ * Sits inside the caller's body padding.
+ */
+export function DrawerTitle({
+  title, label = false, icon, iconColor = "var(--md-sys-color-text-muted)", actions, onClose,
+}: {
+  title: string;
+  /** Small caps label instead of a heading ("GROW", "VISIT DATE"). */
+  label?: boolean;
+  icon?: string;
+  iconColor?: string;
+  actions?: ReactNode;
+  onClose?: () => void;
+}) {
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: "var(--spacing-2)", minHeight: 44 }}>
+      {icon && <Icon name={icon} size={label ? 18 : 22} style={{ color: iconColor }} />}
+      <span
+        style={label
+          ? { flex: 1, minWidth: 0, fontSize: 14, fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--md-sys-color-text-muted)" }
+          : { flex: 1, minWidth: 0, fontSize: 20, fontWeight: 700, lineHeight: 1.25, color: "var(--md-sys-color-text-primary)" }}
+      >
+        {title}
+      </span>
+      {actions}
+      {onClose && <IconButton icon="close" label="Close" size={32} variant="filled" iconColor="var(--md-sys-color-text-secondary)" onClick={onClose} />}
+    </div>
+  );
+}
+
+export interface DrawerAction {
+  label: string;
+  onPress: () => void;
+  icon?: ReactNode;
+  disabled?: boolean;
+  loading?: boolean;
+}
+
+/**
+ * The drawer's actions. One primary: a full-width filled indigo button. Primary + secondary: side by side, secondary
+ * outlined indigo on the left. Destructive: red text (color.error-light, 16/600) centered under them, never a button that
+ * looks like the safe choice.
+ */
+export function DrawerActions({ primary, secondary, destructive }: { primary?: DrawerAction; secondary?: DrawerAction; destructive?: DrawerAction }) {
+  return (
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "var(--spacing-2)" }}>
+      {(primary || secondary) && (
+        <div style={{ display: "flex", gap: "var(--spacing-3)", alignSelf: "stretch" }}>
+          {secondary && (
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <Button variant="outlined" tone="indigo" fullWidth icon={secondary.icon} disabled={secondary.disabled} loading={secondary.loading} onClick={secondary.onPress}>
+                {secondary.label}
+              </Button>
+            </div>
+          )}
+          {primary && (
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <Button fill="indigo" fullWidth icon={primary.icon} disabled={primary.disabled} loading={primary.loading} onClick={primary.onPress}>
+                {primary.label}
+              </Button>
+            </div>
+          )}
+        </div>
+      )}
+      {destructive && (
+        <button
+          type="button"
+          onClick={destructive.onPress}
+          disabled={destructive.disabled}
+          className="active:opacity-60 transition-opacity"
+          style={{ minHeight: 44, fontSize: 16, fontWeight: 600, color: "var(--md-sys-color-error-light)" }}
+        >
+          {destructive.label}
+        </button>
+      )}
     </div>
   );
 }

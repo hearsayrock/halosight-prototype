@@ -15,8 +15,8 @@
  *   description (16/1.5 text.secondary) · StageProgress · ACTIVITY (RecordActivity: days to close, close-date flag) · ACTION ITEMS
  * Risk, top to bottom:
  *   title + pencil · "$85K at risk" or "Add $ at risk" (26 bold, brand.coral.light) with "Identified Oct 25" (flag icon) · description ·
- *   Severity | Urgency selects · ACTIVITY (days open, ends at Today) · ACTION ITEMS · "Mark resolved" (Button filled teal) ·
- *   "This isn't a risk" (text, text.secondary)
+ *   Severity | Urgency selects · ACTIVITY (days open, ends at Today) · ACTION ITEMS · DrawerActions: "This isn't a risk"
+ *   (secondary, outlined) beside "Mark resolved" (primary, filled indigo)
  * StageProgress: six 5px bars (done: neonindigo mixed 55% into dark.tertiary, current: neonindigo.light, ahead: dark.tertiary), then the
  *   stage name (16 bold) and "Stage 5 of 6 ⌄" (14 text.muted) which opens the stage menu.
  * RiskFieldSelect: label (13 text.muted) over a 8px dot + value (17 600, severity color) and a chevron. color.dark.secondary fill,
@@ -29,7 +29,7 @@
 
 import { useState, type ReactNode } from "react";
 import Icon from "@/components/ui/Icon";
-import Button from "@/components/ui/Button";
+import { DrawerActions } from "@/components/ui/Drawer";
 import Menu from "@/components/ui/Menu";
 import MenuPopover from "@/components/ui/MenuPopover";
 import ActionItemList from "@/components/accounts/ActionItemList";
@@ -267,12 +267,11 @@ export function RiskDetail({ risk: r, onChange, onResolve, onDismiss, ...shared 
         />
       </RecordSection>
       <ActionItemsSection {...shared} />
-      <div style={{ marginTop: "var(--spacing-8)", display: "flex", flexDirection: "column", alignItems: "center", gap: "var(--spacing-2)" }}>
-        <Button fill="teal" size="lg" fullWidth icon={<Icon name="check" size={20} />} onClick={onResolve}>Mark resolved</Button>
-        <button type="button" onClick={onDismiss} className="active:opacity-60 transition-opacity"
-          style={{ minHeight: 44, fontSize: 16, fontWeight: 600, color: "var(--md-sys-color-text-secondary)" }}>
-          This isn&rsquo;t a risk
-        </button>
+      <div style={{ marginTop: "var(--spacing-8)" }}>
+        <DrawerActions
+          secondary={{ label: "This isn’t a risk", onPress: onDismiss }}
+          primary={{ label: "Mark resolved", onPress: onResolve }}
+        />
       </div>
     </>
   );

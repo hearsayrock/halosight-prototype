@@ -24,6 +24,7 @@
 import { useRef, useState } from "react";
 import Drawer from "@/components/ui/Drawer";
 import Icon from "@/components/ui/Icon";
+import IconButton from "@/components/ui/IconButton";
 import { useToast } from "@/lib/context/ToastContext";
 import RecordGauge from "@/components/accounts/RecordGauge";
 import { OpportunityDetail, RiskDetail } from "@/components/accounts/RecordDetail";
@@ -170,10 +171,7 @@ export default function RecordDrawer({
 
 function CloseButton({ onClose }: { onClose: () => void }) {
   return (
-    <button type="button" aria-label="Close" onClick={onClose} className="active:opacity-60 transition-opacity"
-      style={{ width: 44, height: 44, marginRight: -10, display: "flex", alignItems: "center", justifyContent: "center" }}>
-      <Icon name="close" size={24} style={{ color: "var(--md-sys-color-text-secondary)" }} />
-    </button>
+    <IconButton icon="close" label="Close" size={32} variant="filled" iconColor="var(--md-sys-color-text-secondary)" onClick={onClose} />
   );
 }
 

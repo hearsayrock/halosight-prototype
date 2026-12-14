@@ -304,7 +304,10 @@ import AccountListItem from "@/components/accounts/AccountListItem";
       "The one bottom drawer. Composable pieces (DrawerBackdrop, DrawerPanel, DrawerHandle, DrawerBody, DrawerHeader) plus a convenience " +
       "<Drawer open onClose> that portals into #phone-overlay-root. Panel is dark-primary with radius-xl top corners, a 40×4 handle, " +
       "a scrim on a single token and a spring slide. Used by every sheet: Add an item, New Lead, New Account, Convert to Account, " +
-      "Account picker, Add a note and the action item drawer.",
+      "Account picker, Add a note and the action item drawer. Four patterns cover every sheet (from the DELIVERY-2228 survey of 19): " +
+      "Titled (DrawerTitle: heading or caps label, optional icon kept in its own color, optional actions, round IconButton close), " +
+      "Form (DrawerHeader: Cancel | title | check), Actions (DrawerActions: full-width primary, or secondary + primary side by side, " +
+      "destructive always red text), and Plain (no title row or a caps label only; tall sheets like chat pass maxHeight). Titles are Barlow.",
     file: "app/components/ui/Drawer.tsx",
     designSystemSection: "#drawer",
     flutterEquivalent: "HalosightDrawer — lib/view/_widget/halosight_drawer.dart (themed showModalBottomSheet)",
@@ -368,7 +371,10 @@ import AccountListItem from "@/components/accounts/AccountListItem";
         "Content padding is the content's job — DrawerBody gives the standard 12 / 16 / 32",
       ],
     },
-    changelog: ["2026-10-28: extracted from six near-identical sheets. Fill unified to dark-primary (was dark-secondary or background); scrim unified on color.alpha.scrim."],
+    changelog: [
+      "2026-12-14: DrawerTitle and DrawerActions added; four patterns (Titled, Form, Actions, Plain) documented; DrawerHeader title moves from the serif to Barlow. Risk detail and the Grow / Protect drawer use them.",
+      "2026-10-28: extracted from six near-identical sheets. Fill unified to dark-primary (was dark-secondary or background); scrim unified on color.alpha.scrim.",
+    ],
   },
 
   // ── ActionItemDrawer ────────────────────────────────────────────────────────
@@ -2571,7 +2577,7 @@ open(account.name);` }],
         { token: "color.neonindigo.base", role: "done stages (55% mix), pager, add" },
         { token: "color.neonindigo.light", role: "current stage" },
         { token: "color.brand.teal.light", role: "section labels, timeline, amount" },
-        { token: "color.brand.teal", role: "Mark resolved (Button fill=teal)" },
+        { token: "color.neonindigo.base", role: "Mark resolved (DrawerActions primary) and This isn't a risk (secondary)" },
         { token: "color.success", role: "Grow quote bar" },
         { token: "color.brand.coral.light", role: "risk value, High, Protect quote bar" },
         { token: "color.warning.light", role: "Medium / Soon" },

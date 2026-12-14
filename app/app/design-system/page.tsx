@@ -15,7 +15,7 @@ import { useState, useEffect, type ReactNode } from "react";
 import Link from "next/link";
 import AccountListItem from "@/components/accounts/AccountListItem";
 import ListCard from "@/components/ui/ListCard";
-import { DrawerHandle, DrawerBody, DrawerHeader } from "@/components/ui/Drawer";
+import { DrawerHandle, DrawerBody, DrawerHeader, DrawerTitle, DrawerActions } from "@/components/ui/Drawer";
 import Button from "@/components/ui/Button";
 import ActivityCard from "@/components/accounts/ActivityCard";
 import EngagementRow from "@/components/accounts/EngagementRow";
@@ -1399,48 +1399,100 @@ export default function DesignSystemPage() {
             description="The one bottom drawer every sheet in the app uses: same fill, handle, scrim and motion. The panel is dark-primary; fields inside it step down to dark-base (inset) or up to dark-secondary (raised)."
             source="components/ui/Drawer.tsx"
             flutter="halosight_drawer.dart (themed showModalBottomSheet)"
-            anatomy="scrim · panel (dark-primary, radius-xl top) · handle · content (DrawerBody) · optional DrawerHeader"
+            anatomy="scrim · panel (dark-primary, radius-xl top) · handle · DrawerTitle or DrawerHeader (optional) · content (DrawerBody) · DrawerActions (optional)"
           >
-            <AreaGroup title="Variants" count={2}>
+            <AreaGroup title="Patterns" count={4}>
               <VariantCard
-                name="Content drawer"
-                prop="<Drawer> + <DrawerBody>"
+                name="Titled"
+                prop="<DrawerTitle>"
                 status="default"
-                description="Handle, then content. Used for Add an item, New Lead, Add a note, account picker and the action item view."
+                description="A heading or a small caps label, an optional icon, optional actions, and the round close button. Account details, Grow / Protect, record views."
                 notes={[
-                  "Fill color.dark.primary, radius-xl on the top corners, 40×4 handle",
-                  "DrawerBody: 16px sides, 12px top, 32px bottom",
-                  "Scrim: --md-sys-color-alpha-scrim; tap to close",
-                  "Max height 88%; scrolls when taller",
+                  "Heading 20/700 text-primary, or caps label 14/600 with 0.14em tracking in text-muted",
+                  "The icon keeps its own color: Grow stays teal, Protect stays coral",
+                  "Close: IconButton filled, 32, text-secondary icon",
+                  "Barlow everywhere; no serif titles",
                 ]}
               >
                 <div style={{ background: "var(--md-sys-color-dark-primary)", borderRadius: "var(--radius-xl) var(--radius-xl) 0 0", margin: "var(--spacing-4) 0 0" }}>
                   <DrawerHandle />
                   <DrawerBody>
-                    <h4 style={{ fontSize: 22, fontWeight: 700, fontFamily: "Roboto Slab, Georgia, serif", color: "var(--md-sys-color-text-primary)" }}>Add an item</h4>
-                    <div style={{ marginTop: "var(--spacing-4)", height: 50, borderRadius: "var(--radius-full)", background: "var(--md-sys-color-dark-secondary)", padding: "0 var(--spacing-5)", display: "flex", alignItems: "center", fontSize: 15, color: "var(--md-sys-color-text-disabled)" }}>What needs to be done?</div>
+                    <DrawerTitle title="Details" onClose={() => {}} />
+                    <p style={{ marginTop: "var(--spacing-3)", fontSize: 15, color: "var(--md-sys-color-text-secondary)" }}>Halosight Home Base · Midvale, UT</p>
+                  </DrawerBody>
+                </div>
+                <div style={{ background: "var(--md-sys-color-dark-primary)", borderRadius: "var(--radius-xl) var(--radius-xl) 0 0", margin: "var(--spacing-4) 0 0" }}>
+                  <DrawerHandle />
+                  <DrawerBody>
+                    <DrawerTitle label title="Grow" icon="work" iconColor="var(--md-sys-color-brand-teal-light)" onClose={() => {}}
+                      actions={<button type="button" aria-label="Edit" style={{ width: 40, height: 40, display: "flex", alignItems: "center", justifyContent: "center" }}><Icon name="edit" size={20} style={{ color: "var(--md-sys-color-text-muted)" }} /></button>} />
                   </DrawerBody>
                 </div>
               </VariantCard>
 
               <VariantCard
-                name="Edit drawer"
-                prop="<DrawerHeader> inside the panel"
-                description="Adds a sticky Cancel | title | check header. Cancel discards, the check saves. Fields are inset: dark-base fill, tertiary border, neonindigo while focused."
-                notes={["Header title is Roboto Slab 18/700", "Cancel is muted; the check is neonindigo", "Counters (31/200) sit right-aligned under each field"]}
+                name="Form"
+                prop="<DrawerHeader>"
+                description="Cancel | title | check above a hairline. Cancel discards, the check saves. Edit item, Add item."
+                notes={["Title 18/700 Barlow", "Cancel is muted; the check is neonindigo", "Fields are inset: dark-base fill, tertiary border, neonindigo while focused"]}
               >
                 <div style={{ background: "var(--md-sys-color-dark-primary)", borderRadius: "var(--radius-xl) var(--radius-xl) 0 0", margin: "var(--spacing-4) 0 0" }}>
                   <DrawerHandle />
                   <DrawerHeader title="Edit item" onCancel={() => {}} onConfirm={() => {}} />
                   <div style={{ padding: "var(--spacing-5) var(--spacing-4) var(--spacing-6)" }}>
-                    <div style={{ height: 50, borderRadius: "var(--radius-full)", background: "var(--md-sys-color-dark-base)", border: "1.5px solid var(--md-sys-color-neonindigo)", padding: "0 var(--spacing-5)", display: "flex", alignItems: "center", fontSize: 17, color: "var(--md-sys-color-text-primary)" }}>Enable Add Account feature flag</div>
-                    <p className="text-right" style={{ marginTop: "var(--spacing-1)", fontSize: 13, color: "var(--md-sys-color-text-muted)" }}>31/200</p>
+                    <div style={{ height: 50, borderRadius: "var(--radius-full)", background: "var(--md-sys-color-dark-base)", border: "1.5px solid var(--md-sys-color-neonindigo)", padding: "0 var(--spacing-5)", display: "flex", alignItems: "center", fontSize: 17, color: "var(--md-sys-color-text-primary)" }}>Send revised quote to Dana</div>
                   </div>
+                </div>
+              </VariantCard>
+
+              <VariantCard
+                name="Actions"
+                prop="<DrawerActions>"
+                description="The drawer's buttons. One primary goes full width. With a secondary, the two sit side by side. A destructive action is always red text underneath, never a button that looks like the safe choice."
+                notes={["Primary: Button filled indigo", "Secondary: Button outlined indigo, on the left", "Destructive: color.error-light 16/600 text", "Loading and disabled come from Button"]}
+              >
+                <div style={{ background: "var(--md-sys-color-dark-primary)", borderRadius: "var(--radius-xl) var(--radius-xl) 0 0", margin: "var(--spacing-4) 0 0", padding: "var(--spacing-4)", display: "flex", flexDirection: "column", gap: "var(--spacing-5)" }}>
+                  <DrawerActions primary={{ label: "Mark complete", onPress: () => {} }} />
+                  <DrawerActions secondary={{ label: "This isn\u2019t a risk", onPress: () => {} }} primary={{ label: "Mark resolved", onPress: () => {} }} />
+                  <DrawerActions primary={{ label: "Save changes", onPress: () => {}, loading: true }} destructive={{ label: "Delete action item", onPress: () => {} }} />
+                </div>
+              </VariantCard>
+
+              <VariantCard
+                name="Plain"
+                prop="<Drawer> + <DrawerBody>"
+                description="No title row, or only a caps label. Pickers (visit date) and short choice lists (feedback). Tall sheets like account chat pass maxHeight=&quot;94%&quot; and keep their own centered header."
+                notes={["DrawerBody: 16px sides, 12px top, 32px bottom", "Max height 88% by default; scrolls when taller", "Scrim: --md-sys-color-alpha-scrim; tap to close"]}
+              >
+                <div style={{ background: "var(--md-sys-color-dark-primary)", borderRadius: "var(--radius-xl) var(--radius-xl) 0 0", margin: "var(--spacing-4) 0 0" }}>
+                  <DrawerHandle />
+                  <DrawerBody>
+                    <DrawerTitle label title="Visit date" />
+                    <div style={{ marginTop: "var(--spacing-2)", height: 120, borderRadius: "var(--radius-lg)", border: "1px solid var(--md-sys-color-alpha-white-10)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14, color: "var(--md-sys-color-text-muted)" }}>Calendar</div>
+                  </DrawerBody>
                 </div>
               </VariantCard>
             </AreaGroup>
 
-            <AreaGroup title="Sub-components" count={3}>
+            <AreaGroup title="Sub-components" count={5}>
+              <SubComponentCard
+                name="Drawer Title"
+                source="components/ui/Drawer.tsx"
+                usedBy={["Titled and plain drawers"]}
+                description="Heading or caps label, optional icon and actions, round close button."
+                notes={["44px minimum row height", "Close is optional; plain sheets close by tapping the scrim or dragging"]}
+              >
+                <div className="w-72"><DrawerTitle title="Details" onClose={() => {}} /></div>
+              </SubComponentCard>
+              <SubComponentCard
+                name="Drawer Actions"
+                source="components/ui/Drawer.tsx"
+                usedBy={["Risk detail", "Action item", "Edit opportunity"]}
+                description="Primary, optional secondary side by side, optional destructive text."
+                notes={["Built from Button; no hand-made buttons in sheets"]}
+              >
+                <div className="w-72"><DrawerActions secondary={{ label: "Cancel", onPress: () => {} }} primary={{ label: "Save", onPress: () => {} }} /></div>
+              </SubComponentCard>
               <SubComponentCard
                 name="Drawer Handle"
                 source="components/ui/Drawer.tsx"
@@ -1454,7 +1506,7 @@ export default function DesignSystemPage() {
                 name="Drawer Header"
                 source="components/ui/Drawer.tsx"
                 usedBy={["Action Item Drawer (edit)"]}
-                description="Cancel on the left, a serif title in the middle, a check on the right. Sticks to the top while the drawer scrolls."
+                description="Cancel on the left, the title in the middle, a check on the right. Sticks to the top while the drawer scrolls."
                 notes={["Hairline underneath (alpha-white-10)", "44px minimum tap targets"]}
               >
                 <div className="w-72"><DrawerHeader title="Edit item" onCancel={() => {}} onConfirm={() => {}} /></div>

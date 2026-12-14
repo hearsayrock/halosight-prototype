@@ -40,6 +40,11 @@ const TONE: Record<RecordKind, { color: string; quoteBar: string }> = {
 };
 
 const TEAL = "var(--md-sys-color-brand-teal-light)";
+
+/** Days since 1970 for the local calendar day, so positions are whole days. */
+function dayIndex(date: Date) {
+  return Math.round(new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime() / 86_400_000);
+}
 const MIN_GAP = 6;
 
 /** Percent positions along the track, nudged so close dates don't stack. */
@@ -77,12 +82,13 @@ export default function RecordActivity({
   onOpenActivity?: (activityId: string) => void;
 }) {
   const [selection, setSelection] = useState<null | "all" | number>(null);
-  const [nowMs] = useState(() => Date.now());
+  const [today] = useState(() => dayIndex(new Date()));
   const t = TONE[tone];
-  const startMs = start.getTime();
-  const endMs = Math.max(end.getTime(), startMs + 1);
-  const todayX = Math.min(100, Math.max(0, ((nowMs - startMs) / (endMs - startMs)) * 100));
-  const xs = dotPositions(evidence.map((e) => e.activity.date.getTime()), startMs, endMs);
+  // Positions use whole days, so the server render and the browser agree (and dots don't drift within a day).
+  const startDay = dayIndex(start);
+  const endDay = Math.max(dayIndex(end), startDay + 1);
+  const todayX = Math.min(100, Math.max(0, ((today - startDay) / (endDay - startDay)) * 100));
+  const xs = dotPositions(evidence.map((e) => dayIndex(e.activity.date)), startDay, endDay);
   const selected = selection !== null;
   const shown = selection === null ? [] : selection === "all"
     ? [...evidence].sort((a, b) => b.activity.date.getTime() - a.activity.date.getTime())
