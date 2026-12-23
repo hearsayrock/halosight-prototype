@@ -10,12 +10,13 @@
  *
  * Icon + number pill. Renders nothing when count is 0 or undefined — there is no empty or grey state.
  *   - risk:  `warning` icon (14.5px), error tone
- *   - tasks: `check_box` icon (21.3px), indigo tone
- * 22.5px tall, full radius. Icon sits in a 24px slot, 4.4px gap to the number, number is Barlow 500 11.5px.
- * Padding: 7.8px left (icon slot), 12.4px right. Role "img" with an aria-label like "2 open risks".
+ *   - tasks: `check_box` icon (15px), indigo tone
+ * 24px tall, full radius. 8px padding each side, 4px gap to the number, number is Barlow 600 14px in text.secondary.
+ * Role "img" with an aria-label like "2 open risks".
  *
- * Tokens: color.semantic.error (bg 18%), color.semantic.error-light (icon + number),
- *         color.neonindigo.base (bg 20%), color.neonindigo.light (icon + number), radius.full
+ * Tokens: color.semantic.error (bg 18%), color.semantic.error-light (icon),
+ *         color.neonindigo.base (bg 20%), color.neonindigo.light (icon),
+ *         color.text.secondary (number), spacing.1, spacing.2, spacing.6 (height), radius.full
  */
 
 import Icon from "@/components/ui/Icon";
@@ -29,7 +30,7 @@ const TONE = {
   },
   tasks: {
     icon: "check_box",
-    iconSize: 21.3,
+    iconSize: 15,
     bg: "color-mix(in srgb, var(--md-sys-color-neonindigo) 20%, transparent)",
     fg: "var(--md-sys-color-neonindigo-light)",
   },
@@ -52,18 +53,15 @@ export default function CountBadge({ tone, count, label }: Props) {
       aria-label={`${count} ${label}`}
       className="flex items-center flex-shrink-0"
       style={{
-        height: 22.5,
-        padding: "0 12.4px 0 7.8px",
-        gap: 4.4,
+        height: "var(--spacing-6)",
+        padding: "0 var(--spacing-2)",
+        gap: "var(--spacing-1)",
         borderRadius: "var(--radius-full)",
         background: t.bg,
-        color: t.fg,
       }}
     >
-      <span className="flex items-center justify-center flex-shrink-0" style={{ width: 24, height: "100%" }}>
-        <Icon name={t.icon} size={t.iconSize} style={{ color: "inherit" }} />
-      </span>
-      <span style={{ fontSize: 11.5, fontWeight: 500, lineHeight: 1 }}>{count}</span>
+      <Icon name={t.icon} size={t.iconSize} style={{ color: t.fg }} />
+      <span style={{ fontSize: 14, fontWeight: 600, lineHeight: 1, color: "var(--md-sys-color-text-secondary)" }}>{count}</span>
     </span>
   );
 }

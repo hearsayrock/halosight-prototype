@@ -1377,9 +1377,9 @@ export default function DesignSystemPage() {
                 usedBy={["Account List Item (owned)", "Account List Item (home)"]}
                 description="Icon + number pill. Renders nothing at 0 or undefined, so there is no grey or empty state."
                 notes={[
-                  "22.5px tall, full radius; number is Barlow 500 11.5px",
-                  "Risk: error at 18% fill, error-light icon + number",
-                  "Tasks: neonindigo at 20% fill, neonindigo-light icon + number",
+                  "24px tall, full radius; number is Barlow 600 14px in text-secondary",
+                  "Risk: error at 18% fill, error-light icon",
+                  "Tasks: neonindigo at 20% fill, neonindigo-light icon",
                   "Pair with 8px between badges",
                 ]}
               >

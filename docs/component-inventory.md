@@ -134,7 +134,7 @@ Generated 2026-10-27, so it does not cover components added since (see each comp
 - **AccountListItem**: `color.brand.teal`, `color.dark.primary`, `color.dark.tertiary`, `color.semantic.warning *`, `color.text.disabled`, `color.text.muted`, `color.text.primary`, `radius.lg`
 - **AccountTypeIcon**: `color.text.disabled`, `color.text.muted`
 - **ActionItemList**: `color.alpha.white-10`, `color.brand.coral-light`, `color.neonindigo.base`, `color.semantic.success`, `color.text.disabled`, `color.text.inverse`, `color.text.muted`, `color.text.primary`, `radius.full`
-- **CountBadge**: `color.neonindigo.base`, `color.neonindigo.light`, `color.semantic.error *`, `color.semantic.error-light *`, `radius.full`
+- **CountBadge**: `color.neonindigo.base`, `color.neonindigo.light`, `color.semantic.error *`, `color.semantic.error-light *`, `color.text.secondary`, `spacing.1`, `spacing.2`, `spacing.6`, `radius.full`
 - **InsightCard**: `color.alpha.white-10`, `color.background`, `color.brand.coral`, `color.brand.teal`, `color.dark.primary`, `color.dark.tertiary`, `color.neonindigo.base`, `color.text.disabled`, `color.text.muted`, `color.text.secondary`
 - **MiniCalendar**: `color.dark.secondary`, `color.dark.tertiary`, `color.neonindigo.base`, `color.text.disabled`, `color.text.primary`, `radius.full`, `radius.md`
 - **SortMenu**: `color.dark.secondary`, `color.dark.tertiary`, `color.text.muted`, `color.text.primary`, `radius.xl`

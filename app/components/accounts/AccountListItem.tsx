@@ -16,14 +16,14 @@
  *   <CountBadge> risk and <CountBadge> tasks (8px apart, each hidden at 0). No assignee indicator.
  *
  * crm — a CRM account owned by another rep (company-wide search results). A button: calls onSelect.
- *   Two lines: name (color.text.primary, 17px/600) and "Owner: <ownerName>" (color.text.muted, 13px/400),
+ *   Two lines: name (color.text.primary, 18px/600) and "Owner: <ownerName>" (color.text.muted, 14px/400),
  *   with a trailing chevron_right (20px, color.text.muted). No distance, address, visit line or badges.
  *   Rows are 19px vertical padding with a full-width color.dark.tertiary separator. Rows sit inside
  *   <ListCard> (components/ui/ListCard.tsx).
  *
  * home — the compact row in the home screen's Companies card. Navigates to /relationships/:id.
- *   Name (17px/600, color.text.primary) and "<distance> mi · <address>" (13px, color.text.muted), 13px row
- *   padding (71px with separator). Right: a warning `error` icon when a lead needs info, then <CountBadge>
+ *   Name (18px/600, color.text.primary) and "<distance> mi · <address>" (14px, color.text.muted), 12px row
+ *   padding (74px). Right: a warning `error` icon when a lead needs info, then <CountBadge>
  *   risk and tasks (8px apart, each hidden at 0). No chevron — the space goes to the badges. Sits in <ListCard>.
  *
  * Count badges are the shared CountBadge component (components/accounts/CountBadge.tsx).
@@ -122,11 +122,11 @@ function CrmAccountRow({
         <div className="flex-1 min-w-0">
           <span
             className="truncate block"
-            style={{ fontSize: 17, fontWeight: 600, lineHeight: "24px", color: "var(--md-sys-color-text-primary)" }}
+            style={{ fontSize: 18, fontWeight: 600, lineHeight: "27px", color: "var(--md-sys-color-text-primary)" }}
           >
             {account.name}
           </span>
-          <p className="truncate mt-0.5" style={{ fontSize: 13, lineHeight: "19px", color: "var(--md-sys-color-text-muted)" }}>
+          <p className="truncate mt-0.5" style={{ fontSize: 14, lineHeight: "21px", color: "var(--md-sys-color-text-muted)" }}>
             Owner: {ownerName}
           </p>
         </div>
@@ -149,7 +149,7 @@ function HomeAccountRow({ account, isLast = false }: { account: Account; isLast?
 
   return (
     <Link href={`/relationships/${account.id}`}>
-      <div className="flex items-center gap-3 px-4 py-[13px] active:opacity-70 transition-opacity relative">
+      <div className="flex items-center gap-3 px-4 py-3 active:opacity-70 transition-opacity relative">
         {!isLast && (
           <div className="absolute bottom-0 left-0 right-0" style={{ height: 1, background: "var(--md-sys-color-dark-tertiary)" }} />
         )}
@@ -158,11 +158,11 @@ function HomeAccountRow({ account, isLast = false }: { account: Account; isLast?
         <div className="flex-1 min-w-0">
           <span
             className="truncate block"
-            style={{ fontSize: 17, fontWeight: 600, lineHeight: "24px", color: "var(--md-sys-color-text-primary)" }}
+            style={{ fontSize: 18, fontWeight: 600, lineHeight: "27px", color: "var(--md-sys-color-text-primary)" }}
           >
             {account.name}
           </span>
-          <p className="truncate mt-0.5" style={{ fontSize: 13, lineHeight: "19px", color: "var(--md-sys-color-text-muted)" }}>
+          <p className="truncate mt-0.5" style={{ fontSize: 14, lineHeight: "21px", color: "var(--md-sys-color-text-muted)" }}>
             {meta}
           </p>
         </div>
