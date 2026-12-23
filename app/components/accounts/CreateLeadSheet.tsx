@@ -24,6 +24,7 @@ import { DrawerBackdrop, DrawerPanel } from "@/components/ui/Drawer";
 import { AnimatePresence, motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import Icon from "@/components/ui/Icon";
+import LoadingAnimation from "@/components/ui/LoadingAnimation";
 import type { Account } from "@/lib/types";
 import { mockAccounts } from "@/lib/mock-data/accounts";
 
@@ -238,16 +239,9 @@ export default function CreateLeadSheet({ onClose, onCreated, initialName = "", 
                   onSubmit={() => { if (name.trim() && !showDupeCallout) handleCreate(); }}
                   status={showDupeCallout ? "warning" : undefined}
                   trailing={dupeState === "checking" ? (
-                    <motion.div
-                      animate={{ rotate: 360 }}
-                      transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}
-                      style={{
-                        width: 16, height: 16,
-                        borderRadius: "50%",
-                        border: "2px solid color-mix(in srgb, var(--md-sys-color-neonindigo) 25%, transparent)",
-                        borderTopColor: "var(--md-sys-color-neonindigo)",
-                      }}
-                    />
+                    <span className="inline-flex" style={{ color: "var(--md-sys-color-neonindigo)" }}>
+                      <LoadingAnimation size="sm" label="Checking for duplicates" />
+                    </span>
                   ) : undefined}
                 />
               </div>

@@ -6,11 +6,11 @@
  * Props: variant ("filled" | "tonal" | "outlined" | "text"), tone ("default" | "indigo" | "danger"; outlined only),
  *        size ("md" | "sm"), loading, loadingLabel, icon, disabled, onClick, children
  * State: none — the caller owns `loading`
- * Flutter equivalent: halosight_button.dart (loading swaps the child for ThinkingDots inside an AnimatedSwitcher)
+ * Flutter equivalent: halosight_button.dart (loading swaps the child for LoadingAnimation inside an AnimatedSwitcher)
  *
- * Loading: the label stays in layout (invisible) and ThinkingDots sits centred in the same cell, so the button keeps its size and
- * nothing jumps when an action starts. Pass loadingLabel ("Saving") to show the dots followed by that text; the button is then as
- * wide as the wider of the label and the dots + loadingLabel.
+ * Loading: the label stays in layout (invisible) and LoadingAnimation sits centred in the same cell, so the button keeps its size and
+ * nothing jumps when an action starts. Pass loadingLabel ("Saving") to show the ring followed by that text; the button is then as
+ * wide as the wider of the label and the ring + loadingLabel.
  * While loading the button is not tappable (aria-busy, pointer-events off) and is NOT dimmed like a disabled one.
  *
  * Sizes: md 48px / 15px type / 24px sides · sm 44px / 14px / 20px (text variant: 40 and 36px, 16 / 16)
@@ -24,7 +24,7 @@
  */
 
 import type { ReactNode } from "react";
-import ThinkingDots from "@/components/ui/ThinkingDots";
+import LoadingAnimation from "@/components/ui/LoadingAnimation";
 
 export type ButtonVariant = "filled" | "tonal" | "outlined" | "text";
 /** Outlined: default | indigo | danger. Tonal: default (indigo label) | success. Text: default (indigo) | muted. */
@@ -105,7 +105,7 @@ export default function Button({
         </span>
         {loading && (
           <span className="inline-flex items-center justify-center" style={{ gridArea: "1 / 1", gap: 10 }}>
-            <ThinkingDots size="sm" label={loadingLabel ?? "Working"} />
+            <LoadingAnimation size="sm" label={loadingLabel ?? "Working"} />
             {loadingLabel && <span>{loadingLabel}</span>}
           </span>
         )}

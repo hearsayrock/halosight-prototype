@@ -16,7 +16,7 @@
  *     and the feed. While searching, the links and label step aside so the results get the room.
  *   - Rows use EngagementRow variants "recent" (opened) and "recent-unread" (dot, bold title, "Modified …" line). Opening a row marks it read.
  *   - Lazy loading: the first 12 rows load with the drawer; when the end of the list scrolls into view the next 8 load after a short
- *     beat, with ThinkingDots at the bottom, until the feed ends. (Prototype: the delay is simulated; real data pages from the API.)
+ *     beat, with LoadingAnimation at the bottom, until the feed ends. (Prototype: the delay is simulated; real data pages from the API.)
  *   - Spring-free slide in from the left (280ms), scrim alpha-scrim, panel dark-primary, 86% of the phone wide.
  * Tokens: color.text.primary (links), color.text.muted (Interactions label), color.alpha.white-10 (hairline), font.serif, color.dark.primary (panel), color.dark.secondary (search button, search field), color.dark.tertiary (edge), color.alpha.scrim,
  *         color.text.primary / muted, radius.full, spacing.2/3/4/5
@@ -29,7 +29,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import EngagementRow from "@/components/accounts/EngagementRow";
 import Icon from "@/components/ui/Icon";
 import SearchField from "@/components/ui/SearchField";
-import ThinkingDots from "@/components/ui/ThinkingDots";
+import LoadingAnimation from "@/components/ui/LoadingAnimation";
 import { DrawerBackdrop, useOverlayRoot } from "@/components/ui/Drawer";
 import { mockRecentActivities } from "@/lib/mock-data/home";
 import { useAccountState } from "@/lib/context/AccountStateContext";
@@ -161,8 +161,8 @@ export function EngagementsPanel({
         )}
         <div ref={sentinelRef} style={{ height: 1 }} />
         {loading && (
-          <div className="flex justify-center" style={{ padding: "var(--spacing-5) 0 var(--spacing-8)", color: "var(--md-sys-color-text-muted)" }}>
-            <ThinkingDots size="md" label="Loading more" />
+          <div className="flex justify-center" style={{ padding: "var(--spacing-5) 0 var(--spacing-8)", color: "var(--md-sys-color-neonindigo)" }}>
+            <LoadingAnimation size="md" label="Loading more" />
           </div>
         )}
         <div style={{ height: "var(--spacing-8)" }} />

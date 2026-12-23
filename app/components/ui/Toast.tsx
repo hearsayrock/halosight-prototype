@@ -32,6 +32,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Icon from "@/components/ui/Icon";
+import LoadingAnimation from "@/components/ui/LoadingAnimation";
 import { useOverlayRoot } from "@/components/ui/Drawer";
 
 export type ToastTone = "neutral" | "success" | "error";
@@ -66,22 +67,12 @@ const TONE = {
 
 const clamp = (lines: number): React.CSSProperties => ({ display: "-webkit-box", WebkitLineClamp: lines, WebkitBoxOrient: "vertical", overflow: "hidden" });
 
-/** In-progress indicator for pill toasts: a 3/4 ring that turns. Takes the text color of its surroundings. */
-export function ToastSpinner({ size = 18 }: { size?: number }) {
-  const reduce = useReducedMotion() ?? false;
+/** In-progress indicator for pill toasts: the small LoadingAnimation. The toast text already says what is happening, so it is hidden from screen readers. */
+export function ToastSpinner() {
   return (
-    <motion.svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden
-      style={{ color: "var(--md-sys-color-text-secondary)", flexShrink: 0 }}
-      animate={reduce ? undefined : { rotate: 360 }}
-      transition={{ duration: 0.9, ease: "linear", repeat: Infinity }}
-    >
-      <path d="M12 3a9 9 0 1 0 9 9" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-    </motion.svg>
+    <span aria-hidden className="inline-flex flex-shrink-0" style={{ color: "var(--md-sys-color-neonindigo)" }}>
+      <LoadingAnimation size="sm" />
+    </span>
   );
 }
 

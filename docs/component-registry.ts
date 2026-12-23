@@ -479,52 +479,89 @@ drawer.open(accountId, item.id, () => handleComplete(item.id));` },
     changelog: ["2026-10-28: extracted from the ListCard wrapper that lived in AccountListItem.tsx."],
   },
 
-  // ── ThinkingDots ────────────────────────────────────────────────────────────
+  // ── ThinkingAnimation ───────────────────────────────────────────────────────
   {
-    name: "ThinkingDots",
+    name: "ThinkingAnimation",
     category: "ui-primitive",
     type: "display",
     description:
-      "The in-progress indicator that replaces the spinning circle (\"Shuffle\"): a short, a medium and a tall capsule swap places sideways in a loop. " +
-      "Heights never change, so it doesn't read as a voice level or a recording meter. Takes the surrounding text colour. Sizes sm (inside buttons), md, lg.",
-    file: "app/components/ui/ThinkingDots.tsx",
+      "Shown while the AI is working on an answer (chat, AI review): three dots hop one after another in a loop, stretching at the top and squashing as they land. " +
+      "Neonindigo. Sizes sm, md, lg. Any other wait is LoadingAnimation.",
+    file: "app/components/ui/ThinkingAnimation.tsx",
     designSystemSection: "#buttons",
-    flutterEquivalent: "ThinkingDots — lib/view/_widget/thinking_dots.dart (one repeating AnimationController, three capsules each on a TweenSequence of x offsets)",
+    flutterEquivalent: "ThinkingAnimation — lib/view/_widget/thinking_animation.dart (one repeating AnimationController, three dots sharing one offset and one vertical-scale TweenSequence, 1/12 of a loop apart)",
     tokens: {
       required: [
-        { token: "currentColor", role: "bar colour — inherits the label or text colour it sits in" },
-        { token: "radius.full",  role: "rounded bar ends" },
+        { token: "currentColor", role: "dot colour — set it to color.neonindigo.base on the parent" },
+        { token: "radius.full",  role: "round dots" },
       ],
+      forbidden: ["Hard-coding a colour on the dots — let them inherit"],
+    },
+    props: [
+      { name: "size", type: '"sm" | "md" | "lg"', required: false, default: '"sm"', description: "Dot size: sm 4, md 5 (chat), lg 8." },
+      { name: "label", type: "string", required: false, default: '"Thinking"', description: "Screen-reader text (role=status)." },
+    ],
+    usage: {
+      patterns: [{ name: "pending answer", when: "The AI is working on a reply", code: `
+<div style={{ color: "var(--md-sys-color-neonindigo)" }}>
+  <ThinkingAnimation size="md" />
+</div>` }],
+      antiPatterns: [{ scenario: "Using it while a button saves or a list loads", why: "The dots mean the AI is thinking", instead: "Use LoadingAnimation" }],
+    },
+    aiHints: {
+      priority: "high",
+      useWhen: ["The AI is working on an answer the user is waiting to read"],
+      neverUseFor: ["Buttons, lists, saving — use LoadingAnimation", "Content placeholders — use Skeleton"],
+      alwaysRemember: [
+        "A tall bounce, a smaller one, then a rest; 2s loop, dots 1/6s apart; path lives in @keyframes halo-bounce",
+        "Reduced motion: static, dots rest in a row",
+      ],
+    },
+    changelog: [
+      "2026-10-28: new, as ThinkingDots.",
+      "2026-12-23: renamed from ThinkingDots; three bouncing dots replace the sliding capsules. Now only for the AI thinking; other waits moved to LoadingAnimation.",
+    ],
+  },
+
+  // ── LoadingAnimation ────────────────────────────────────────────────────────
+  {
+    name: "LoadingAnimation",
+    category: "ui-primitive",
+    type: "display",
+    description:
+      "The ring for any ordinary wait (a button saving, a list loading more, a note being prepared): an arc grows and shrinks as it travels around a faint ring. " +
+      "Neonindigo on its own; inside a button it takes the button's text colour. Sizes sm, md, lg.",
+    file: "app/components/ui/LoadingAnimation.tsx",
+    designSystemSection: "#buttons",
+    flutterEquivalent: "LoadingAnimation — lib/view/_widget/loading_animation.dart (one repeating 3.6s AnimationController and a CustomPainter drawing the ring and a round-capped arc)",
+    tokens: {
+      required: [{ token: "currentColor", role: "arc colour; the faint ring is the same colour at 16%" }],
       forbidden: [
-        "A spinning circle for any wait — use ThinkingDots",
-        "Hard-coding a colour on the bars — let them inherit",
-        "Animating capsule height — it brings back the voice-level look; the capsules only move sideways",
+        "A hand-built spinner anywhere — use LoadingAnimation",
+        "Hard-coding a colour on the ring — let it inherit",
       ],
     },
     props: [
-      { name: "size", type: '"sm" | "md" | "lg"', required: false, default: '"sm"', description: "Capsule width · tallest height: sm 4 · 16 (buttons), md 5 · 24, lg 6 · 32." },
-      { name: "label", type: "string", required: false, default: '"Working"', description: "Screen-reader text (role=status)." },
+      { name: "size", type: '"sm" | "md" | "lg"', required: false, default: '"sm"', description: "Ring size: sm 18 (buttons, pills), md 24 (lists), lg 40 (full screen)." },
+      { name: "label", type: "string", required: false, default: '"Loading"', description: "Screen-reader text (role=status)." },
     ],
     usage: {
       patterns: [{ name: "status line", when: "A short wait next to text", code: `
 <span className="flex items-center gap-2" style={{ color: "var(--md-sys-color-text-muted)" }}>
-  <ThinkingDots size="md" label="Syncing" /> Syncing to Salesforce
+  <span className="inline-flex" style={{ color: "var(--md-sys-color-neonindigo)" }}><LoadingAnimation label="Syncing" /></span> Syncing to Salesforce
 </span>` }],
-      antiPatterns: [{ scenario: "Adding a new CSS spinner to a button", why: "Buttons already support loading", instead: "Pass loading to <Button>" }],
+      antiPatterns: [{ scenario: "Adding a spinner to a button", why: "Buttons already support loading", instead: "Pass loading to <Button>" }],
     },
     aiHints: {
       priority: "high",
-      useWhen: ["Any action or screen that takes a moment: button loading, status lines, processing states"],
-      neverUseFor: ["Content placeholders — use Skeleton"],
+      useWhen: ["Any action that takes a moment: button loading, status lines, loading more rows"],
+      neverUseFor: ["The AI working on an answer — use ThinkingAnimation", "Content placeholders — use Skeleton"],
       alwaysRemember: [
-        "Shuffle: three capsules (short, medium, tall) swap places over a 2.1s loop on smooth curves (no pauses at the turns)",
-        "Reduced motion: static, capsules rest in their starting slots",
+        "Arc 6% to 70% and back every 1.8s, full turn every 3.6s; path lives in @keyframes halo-ring-arc and halo-ring-turn",
+        "Reduced motion: static quarter arc on the faint ring",
       ],
     },
-    changelog: [
-      "2026-10-28: new. Existing spinners (processing banner, account Preparing note card, story mocks) still use the old circle and are not migrated yet.",
-      "2026-11-05: replaced the rising/falling bars (read as a voice level) with Shuffle; removed the `bars` prop.",
-    ],
+    changelog: ["2026-12-23: new. Replaces ThinkingDots in buttons and lists, the old ToastSpinner ring, and the hand-built spinner in CreateLeadSheet."],
   },
 
   // ── Button ──────────────────────────────────────────────────────────────────
@@ -533,7 +570,7 @@ drawer.open(accountId, item.id, () => handleComplete(item.id));` },
     category: "ui-primitive",
     type: "interactive",
     description:
-      "Filled, tonal, outlined (default / indigo / danger) and text buttons, each with a loading state. Loading keeps the button's size, shows ThinkingDots " +
+      "Filled, tonal, outlined (default / indigo / danger) and text buttons, each with a loading state. Loading keeps the button's size, shows LoadingAnimation " +
       "(optionally followed by a loadingLabel such as “Saving”), and ignores taps without dimming. Introduced for the loading states; most screens still use inline button styles.",
     file: "app/components/ui/Button.tsx",
     designSystemSection: "#buttons",
@@ -553,8 +590,8 @@ drawer.open(accountId, item.id, () => handleComplete(item.id));` },
       { name: "variant", type: '"filled" | "tonal" | "outlined" | "text"', required: false, default: '"filled"', description: "Visual style." },
       { name: "tone", type: '"default" | "indigo" | "danger" | "success" | "muted"', required: false, default: '"default"', description: "Outlined: default / indigo / danger. Tonal: default / success. Text: default / muted." },
       { name: "size", type: '"md" | "sm"', required: false, default: '"md"', description: "md 48px, sm 44px (text: 40 / 36)." },
-      { name: "loading", type: "boolean", required: false, default: "false", description: "Shows ThinkingDots; keeps size; not tappable (aria-busy)." },
-      { name: "loadingLabel", type: "string", required: false, description: "Text after the dots while loading; the button is as wide as the wider of the two." },
+      { name: "loading", type: "boolean", required: false, default: "false", description: "Shows LoadingAnimation; keeps size; not tappable (aria-busy)." },
+      { name: "loadingLabel", type: "string", required: false, description: "Text after the ring while loading; the button is as wide as the wider of the two." },
       { name: "icon", type: "ReactNode", required: false, description: "Leading icon, hidden while loading." },
       { name: "disabled", type: "boolean", required: false, description: "30% opacity, not tappable." },
     ],
@@ -1201,7 +1238,7 @@ show({ title: "Interaction deleted", action: { label: "Undo", onPress: restore }
     type: "interactive",
     description:
       "The home screen's side drawer: a feed of recent interactions across every account, newest first. Header with the halosight logo and a round search button (opens a search field that filters the feed). " +
-      "Under the header: Companies, Action Items and Risks links (serif, with icons) and an \"Interactions\" label; they step aside while searching. Rows use EngagementRow variants `recent` / `recent-unread`; opening a row marks it read. Lazy loads: 12 rows first, then 8 more each time the end of the list scrolls into view (ThinkingDots while loading). " +
+      "Under the header: Companies, Action Items and Risks links (serif, with icons) and an \"Interactions\" label; they step aside while searching. Rows use EngagementRow variants `recent` / `recent-unread`; opening a row marks it read. Lazy loads: 12 rows first, then 8 more each time the end of the list scrolls into view (LoadingAnimation while loading). " +
       "EngagementsPanel is the stateless body used by the design-system page.",
     file: "app/components/accounts/EngagementsDrawer.tsx",
     designSystemSection: "#engagements-drawer",
@@ -1637,7 +1674,7 @@ show({ title: "Interaction deleted", action: { label: "Undo", onPress: restore }
     type: "display",
     description:
       "Grey shapes that hold a screen's layout while its content loads. Bone is the primitive (a rounded rectangle with a left-to-right sweep from dark.secondary through dark.tertiary, 1.4s); " +
-      "AccountListSkeleton (rows, default 6) matches the company row, and AccountDetailSkeleton matches the account page. For whole-screen or whole-list loads only; a short wait is ThinkingDots.",
+      "AccountListSkeleton (rows, default 6) matches the company row, and AccountDetailSkeleton matches the account page. For whole-screen or whole-list loads only; a short wait is LoadingAnimation.",
     file: "app/components/ui/Skeleton.tsx",
     designSystemSection: "#skeleton",
     flutterEquivalent: "Skeleton — lib/view/_widget/skeleton.dart (shimmer package; Shimmer.fromColors around sized Containers)",
@@ -1659,7 +1696,7 @@ show({ title: "Interaction deleted", action: { label: "Undo", onPress: restore }
     aiHints: {
       priority: "medium",
       useWhen: ["Loading a list or a whole screen"],
-      neverUseFor: ["A short wait next to text or in a button — that is ThinkingDots"],
+      neverUseFor: ["A short wait next to text or in a button — that is LoadingAnimation"],
       alwaysRemember: ["Match the real content's layout so nothing jumps when it arrives", "Bone radius is a number (px) for now"],
     },
     changelog: ["2026-11-09: registry entry and design-system area (Skeleton) added."],
@@ -1896,7 +1933,7 @@ show({ title: "Interaction deleted", action: { label: "Undo", onPress: restore }
         { token: "color.text.muted", role: "status line" },
         { token: "spacing.3", role: "gap between sparkle and text" },
       ],
-      forbidden: ["A spinner or ThinkingDots for the summary load — this is the loading state of the card", "Dismissing early — it waits on the last line until the text arrives"],
+      forbidden: ["A LoadingAnimation or ThinkingAnimation for the summary load — this is the loading state of the card", "Dismissing early — it waits on the last line until the text arrives"],
     },
     props: [
       { name: "messages", type: "string[]", required: false, default: "Reading 6 visits... / Checking Salesforce... / Writing your summary...", description: "The status lines in order." },
@@ -1904,7 +1941,7 @@ show({ title: "Interaction deleted", action: { label: "Undo", onPress: restore }
     ],
     usage: {
       patterns: [{ name: "inside InsightCard", when: "The summary is loading", code: `<InsightCard loading loadingMessages={["Reading 6 visits...", "Checking Salesforce...", "Writing your summary..."]} />` }],
-      antiPatterns: [{ scenario: "Using it outside the insight card", why: "It is tuned to the card body", instead: "ThinkingDots for short waits; Skeleton for whole lists" }],
+      antiPatterns: [{ scenario: "Using it outside the insight card", why: "It is tuned to the card body", instead: "LoadingAnimation for short waits; Skeleton for whole lists" }],
     },
     aiHints: {
       priority: "low",
@@ -2394,7 +2431,7 @@ open(account.name);` }],
     type: "display",
     description:
       "One chat message. User: right-aligned bubble with one tighter corner. Assistant: plain full-width text with copy and thumbs-down underneath, optionally a quoted draft block. " +
-      "`revealedWords` highlights a spoken reply word by word (the rest muted). ThinkingRow shows ThinkingDots while an answer is pending.",
+      "`revealedWords` highlights a spoken reply word by word (the rest muted). ThinkingRow shows ThinkingAnimation while an answer is pending.",
     file: "app/components/chat/ChatMessage.tsx",
     designSystemSection: "#account-chat",
     flutterEquivalent: "ChatMessage — lib/view/_widget/chat/chat_message.dart",

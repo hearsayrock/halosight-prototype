@@ -22,7 +22,7 @@ import TextField from "@/components/ui/TextField";
 import { useState, useRef, useEffect, use } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import ThinkingDots from "@/components/ui/ThinkingDots";
+import ThinkingAnimation from "@/components/ui/ThinkingAnimation";
 import Icon from "@/components/ui/Icon";
 import ScrollAwareTopBar from "@/components/ui/ScrollAwareTopBar";
 import { mockAccounts } from "@/lib/mock-data/accounts";
@@ -192,7 +192,7 @@ export default function PostMeetingReviewPage({ params }: { params: Promise<{ id
                     <Icon name="auto_awesome" size={14} style={{ color: "var(--md-sys-color-neonindigo)" }} />
                   </div>
                   <div className="px-4 py-3 rounded-2xl rounded-tl-sm" style={{ background: "var(--md-sys-color-dark-secondary)" }}>
-                    <span style={{ color: "var(--md-sys-color-text-muted)" }}><ThinkingDots size="md" label="Thinking" /></span>
+                    <span style={{ color: "var(--md-sys-color-neonindigo)" }}><ThinkingAnimation size="md" label="Thinking" /></span>
                   </div>
                 </motion.div>
               )}

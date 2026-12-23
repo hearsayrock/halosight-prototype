@@ -55,8 +55,7 @@ import InsightCardLoader from "@/components/accounts/InsightCardLoader";
 import InsightLoadingPreview from "@/components/design-system/InsightLoadingPreview";
 import { FeedbackEntryPreview, FeedbackFormPreview } from "@/components/design-system/FeedbackPreviews";
 import { TabsPreview } from "@/components/design-system/TabsPreviews";
-import ThinkingDots from "@/components/ui/ThinkingDots";
-import { LoadingRow, TryItButton, DotsOnSurfaces } from "@/components/design-system/ButtonLoadingPreviews";
+import { LoadingRow, TryItButton, LoadingAnimationPreview, ThinkingAnimationPreview } from "@/components/design-system/ButtonLoadingPreviews";
 import { InteractionCard, DateChips } from "@/components/accounts/ActionItemDrawer";
 import { ViewPreview, EditPreview, DeletePreview, SAMPLE_FULL, SAMPLE_MINIMAL, SAMPLE_DONE } from "@/components/design-system/ActionItemDrawerPreviews";
 import CountBadge from "@/components/accounts/CountBadge";
@@ -1176,7 +1175,7 @@ export default function DesignSystemPage() {
               <div className="mt-4 max-w-xs"><Button fullWidth keepFocus>Full width</Button></div>
               <TokenLabel name="fullWidth stretches to its container · keepFocus keeps the keyboard up when the button sits under a text field" value="" />
               <div className="mt-6"><LoadingRow variant="filled" label="Log a Visit" loadingLabel="Logging" /></div>
-              <TokenLabel name="Loading — dots only keeps the button's exact size · dots + label for longer waits" value="ThinkingDots sm · color: currentColor (text.on-coral here) · not dimmed, not tappable (aria-busy)" />
+              <TokenLabel name="Loading — ring only keeps the button's exact size · ring + label for longer waits" value="LoadingAnimation sm · color: currentColor (text.on-coral here) · not dimmed, not tappable (aria-busy)" />
             </div>
 
             <div>
@@ -1242,16 +1241,25 @@ export default function DesignSystemPage() {
               <div className="flex flex-col gap-3 max-w-sm mt-6">
                 <Button fill="white" size="xl" fullWidth loading loadingLabel="Signing in…">Continue with Google</Button>
               </div>
-              <TokenLabel name="Loading — the button keeps its width and shows the dots plus “Signing in…”" value="dots use the button's text colour" />
+              <TokenLabel name="Loading — the button keeps its width and shows the ring plus “Signing in…”" value="the ring uses the button's text colour" />
+            </div>
+
+            <div>
+              <SubHeader title="Thinking Animation" />
+              <p className="text-sm mb-4 max-w-xl" style={{ color: "var(--md-sys-color-text-muted)" }}>
+                For when the AI is working on an answer (chat, AI review). Three dots hop one after another, a tall bounce and then a smaller one, stretching at the top and squashing as they land.
+              </p>
+              <ThinkingAnimationPreview />
+              <TokenLabel name="ThinkingAnimation · 3 dots · 2s loop · each dot 1/6s after the last · color: --md-sys-color-neonindigo" value="dot size: sm 4px · md 5px · lg 8px · reduced motion: static row" />
             </div>
 
             <div>
               <SubHeader title="Loading Animation" />
               <p className="text-sm mb-4 max-w-xl" style={{ color: "var(--md-sys-color-text-muted)" }}>
-                Shuffle: a short, a medium and a tall capsule swap places sideways. Heights never change, so it reads as work in progress, not a voice level. Replaces the spinning circle; colour is the surrounding text colour.
+                For every other wait: a button saving, a list loading more, a note being prepared. An arc grows and shrinks as it travels around a faint ring. Neonindigo on its own; inside a button it takes the button&apos;s text colour.
               </p>
-              <DotsOnSurfaces />
-              <TokenLabel name="ThinkingDots — Shuffle · 3 capsules · 2.1s loop · continuous easing, no stops" value="sm 4px · 7/12/16 · md 5px · 10/17/24 · lg 6px · 13/23/32 · reduced motion: static" />
+              <LoadingAnimationPreview />
+              <TokenLabel name="LoadingAnimation · arc 6% to 70% of the ring every 1.8s · full turn every 3.6s" value="ring · line: sm 18px · 1.75 · md 24px · 2 · lg 40px · 2.5 · reduced motion: static quarter arc" />
             </div>
           </div>
 
@@ -1845,7 +1853,7 @@ export default function DesignSystemPage() {
               <VariantCard
                 name="Loading more"
                 prop="loading"
-                description="When the end of the list scrolls into view, the next 8 rows load after a short beat. ThinkingDots show at the bottom until they arrive, and the list ends when the feed does."
+                description="When the end of the list scrolls into view, the next 8 rows load after a short beat. A LoadingAnimation shows at the bottom until they arrive, and the list ends when the feed does."
                 notes={["Lazy loading: pages of 8 after the first 12. Prototype delay is simulated (700ms)"]}
               >
                 <div style={{ height: 560, overflow: "hidden", background: "var(--md-sys-color-dark-primary)", borderRadius: "var(--radius-md)" }}>
@@ -2551,7 +2559,7 @@ export default function DesignSystemPage() {
                 name="Conversation"
                 prop="turns.length > 0"
                 description="Your messages are bubbles on the right; answers are plain text with copy and thumbs-down underneath. An answer can carry a quoted draft."
-                notes={["Body 17/24 for every message", "A ThinkingDots row shows while an answer is on its way"]}
+                notes={["Body 17/24 for every message", "A ThinkingAnimation row shows while an answer is on its way"]}
               >
                 <ConversationPreview />
               </VariantCard>

@@ -12,7 +12,7 @@
 
 import { useState } from "react";
 import Icon from "@/components/ui/Icon";
-import ThinkingDots from "@/components/ui/ThinkingDots";
+import ThinkingAnimation from "@/components/ui/ThinkingAnimation";
 import ThumbsDownIcon from "@/components/ui/ThumbsDownIcon";
 import type { ChatTurn } from "@/lib/types";
 
@@ -119,8 +119,8 @@ export function AssistantMessage({ turn, revealedWords }: { turn: ChatTurn; reve
 /** Shown while the assistant is working on a typed question. */
 export function ThinkingRow() {
   return (
-    <div style={{ color: "var(--md-sys-color-text-muted)", padding: "var(--spacing-2) 0" }}>
-      <ThinkingDots size="md" label="Thinking" />
+    <div style={{ color: "var(--md-sys-color-neonindigo)", padding: "var(--spacing-2) 0" }}>
+      <ThinkingAnimation size="md" label="Thinking" />
     </div>
   );
 }

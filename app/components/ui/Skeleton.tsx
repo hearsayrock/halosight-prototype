@@ -10,7 +10,7 @@
  *     pill and a count badge on the right, with a hairline between rows
  *   - AccountDetailSkeleton: the account page's header (close button, centered name, two-tab selector) and three content blocks (text lines, bulleted
  *     lines, two 56px cards) on color.background
- * Use a skeleton only for whole-screen or whole-list loads. A short wait inside a button or beside text is ThinkingDots.
+ * Use a skeleton only for whole-screen or whole-list loads. A short wait inside a button or beside text is LoadingAnimation.
  *
  * Tokens: color.dark.secondary and color.dark.tertiary (the sweep and the row hairline), color.background (account page)
  */

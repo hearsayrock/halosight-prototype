@@ -24,7 +24,7 @@ If the component exists, **use it**. Do not re-implement inline.
 ## Other shared pieces — use these before writing inline
 - Buttons: `Button` (filled coral/indigo/danger, tonal, outlined, text; lg/md/sm; fullWidth; loading)
 - Sheets: `Drawer` / `DrawerPanel` + `DrawerBackdrop`. Confirmations: `AlertDialog`. Feedback: `Toast` (`useToast()`), inline messages: `Banner`
-- Text entry: `TextField` (every input and textarea; states default / active / filled; never a raw `<input>` or `<textarea>`). Fields and bars: `SearchField` (a TextField with a search icon), `SectionHeader`, `IconButton`, `Tabs`, `ListCard`, `ThinkingDots`
+- Text entry: `TextField` (every input and textarea; states default / active / filled; never a raw `<input>` or `<textarea>`). Fields and bars: `SearchField` (a TextField with a search icon), `SectionHeader`, `IconButton`, `Tabs`, `ListCard`. Waits: `LoadingAnimation` (any ordinary wait), `ThinkingAnimation` (the AI is working on an answer)
 
 ## Text Wrapping — always enforced
 - **No orphans.** `text-wrap: pretty` is set globally in `app/globals.css` (headings get `balance`). Never override `text-wrap` in a component, and never patch one string with `<br>` or `&nbsp;`. Flutter equivalent: `noOrphans()` in the shared text widget (`docs/flutter-handoff.md`).

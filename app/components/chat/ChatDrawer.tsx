@@ -11,7 +11,7 @@
  *
  * Composition: DrawerHandle · ChatHeader · (ChatEmptyState | ChatMessageList) · (ChatInput | ChatVoiceDock)
  * with ChatHistoryMenu as a popover under the history icon.
- * Text flow: send → user bubble → ThinkingDots → reply. Voice flow (simulated): listening → "hears" a question →
+ * Text flow: send → user bubble → ThinkingAnimation → reply. Voice flow (simulated): listening → "hears" a question →
  * thinking (transcript shown) → speaking (reply highlights word by word) → listening again; tap the orb to "speak" again.
  */
 
